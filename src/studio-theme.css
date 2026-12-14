@@ -274,3 +274,23 @@ body{background:var(--st-cream)}
   .fd-mnav{background:rgba(250,247,242,.96)!important;box-shadow:0 -1px 0 var(--st-line)!important}
   .fd-word{font-size:18px}
 }
+
+/* =====================================================================
+   One typeface in the dashboard: Lato, at 400 and 700, for easy reading.
+   The homepage preview in Website keeps the site's own fonts.
+   ===================================================================== */
+.fd *:not(.fd-site-in):not(.fd-site-in *){font-family:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif!important;font-style:normal}
+.fd-site-in i,.fd-site-in em{font-style:italic}
+.fd-word{font-weight:700!important;font-size:19px!important;letter-spacing:.06em!important}
+.fd-h1{font-weight:700!important;font-size:clamp(26px,2.4vw,30px)!important;letter-spacing:-.012em!important;line-height:1.15!important}
+.fd-serif,.fd-h2,.fd-kcol h2,.fd-dayh,.fd-ed-title{font-weight:700!important;letter-spacing:-.005em!important}
+.fd-run-date .fd-serif{font-size:16px!important;margin-left:2px}
+.fd-run-date{font-weight:400!important}
+.fd-step .n{font-size:24px!important;font-weight:700!important}
+.fd-tile .fd-serif{font-size:22px!important}
+.fd-wins h3 .fd-serif{font-size:24px!important}
+.fd-panel>h2{font-size:18px!important}
+.fd-ed-title{font-size:18px!important}
+.fd-count{font-size:16px!important;font-weight:700}
+.fd-quote{font-size:16px!important}
+.fd-price{font-size:14px!important}
