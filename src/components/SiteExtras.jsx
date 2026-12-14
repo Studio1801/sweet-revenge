@@ -54,7 +54,7 @@ export function ItemSheet({ it, pre, lastSlot, onAdd, onClose }) {
         <div className="or-sheet-body">
           <span className="or-tag">{it.cat}</span>
           <h2>{it.n}</h2>
-          <p className="or-price">{hasSizes(it) && !size ? 'From ' : ''}{money(price)}{it.was && size === it.sizes[0].l ? <s>{money(it.was)}</s> : null}</p>
+          <p className="or-price">{hasSizes(it) && !size ? 'From ' : ''}{money(price)}{it.was && size === it.sizes[0].l ? <s><span className="sr-only">, was </span>{money(it.was)}</s> : null}</p>
           {it.note ? <p className="or-note">{it.note}</p> : null}
           {hasSizes(it) && (
             <fieldset className="or-fs"><legend>Size</legend>

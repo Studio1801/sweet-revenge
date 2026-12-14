@@ -186,10 +186,10 @@ export default function Main() {
                 const out = (it.cap || 0) - (it.sold || 0) <= 0;
                 const from = Math.min(...it.sizes.map((x) => x.p));
                 return (
-                  <button key={it.id} type="button" className={'or-card card' + (out ? ' out' : '')} disabled={!taking || out} onClick={() => setSheet(it)} aria-label={`${it.n}, ${hasSizes(it) ? 'from ' : ''}${money(from)}`}>
+                  <button key={it.id} type="button" className={'or-card card' + (out ? ' out' : '')} disabled={!taking || out} onClick={() => setSheet(it)} aria-label={`${it.n}, ${hasSizes(it) ? 'from ' : ''}${money(from)}${it.was ? `, was ${money(it.was)}` : ''}`}>
                     <span className="or-art"><PieImg it={it} /><i className="or-cat">{it.cat}</i><span className="addpill" aria-hidden="true">{out ? 'Sold out' : 'Choose size and pickup'}</span></span>
                     <b>{it.n}</b>
-                    <span className="or-p">{hasSizes(it) ? 'From ' : ''}{money(from)}{it.was ? <s>{money(it.was)}</s> : null}</span>
+                    <span className="or-p">{hasSizes(it) ? 'From ' : ''}{money(from)}{it.was ? <s><span className="sr-only">, was </span>{money(it.was)}</s> : null}</span>
                     {hasSizes(it) && <small>{it.sizes.map((x) => x.l).join(' or ')}</small>}
                   </button>
                 );
