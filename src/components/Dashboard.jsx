@@ -581,19 +581,23 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
             const sl = (pre.slots || []).find((x) => x.m === s.m && x.d === s.d && x.loc === s.loc);
             const n = piecesOf(list.filter((o) => o.status !== 'done'));
             return (
-              <section key={s.key} className={'fd-day' + (isToday ? ' today' : '')}>
-                <h2 className="fd-serif fd-dayh"><span className="fd-dow">{isToday ? 'Today' : dayLabel(s.m, s.d, true).split(', ')[0]}</span>{dayLabel(s.m, s.d, true).split(', ')[1]}</h2>
-                <p style={{ margin: '2px 0 0', fontSize: 13, color: '#6A3A31' }}>{LOCATIONS[s.loc].long} · {slotWindow(sl || { from: s.time, to: s.to })}</p>
-                <div className="fd-cap"><span><b>{list.length}</b> order{list.length === 1 ? '' : 's'}</span><span className="muted">{n} pie{n === 1 ? '' : 's'} to hand over</span></div>
+              <section key={s.key} className={'fd-day fd-run' + (isToday ? ' today' : '')}>
+                <header className="fd-run-h">
+                  <h2 className="fd-run-date"><span className="fd-run-dow">{isToday ? 'Today' : dayLabel(s.m, s.d, true).split(', ')[0]}</span> <span className="fd-serif">{dayLabel(s.m, s.d, true).split(', ')[1]}</span></h2>
+                  <p className="fd-run-where">{LOCATIONS[s.loc].long}<span>{slotWindow(sl || { from: s.time, to: s.to })}</span></p>
+                  <p className="fd-run-count">{list.length} order{list.length === 1 ? '' : 's'}, {n} pie{n === 1 ? '' : 's'}</p>
+                </header>
+                <div className="fd-run-list">
                 {list.map((o) => (
-                  <button key={o.id} type="button" className={'fd-card' + (o.status === 'request' ? ' attn' : '') + (flash === o.id ? ' flash' : '')} style={{ opacity: filter && filter !== o.status ? 0.3 : 1 }} onClick={() => setOpen(o.id)}>
-                    <span className="fd-card-top"><span className="fd-serif" style={{ fontSize: 18 }}>{o.name}</span><b className="fd-serif" style={{ fontSize: 18, fontWeight: 400 }}>{money(o.total)}</b></span>
-                    <span className="fd-card-item">{o.item}</span>
-                    <Bars status={o.status} />
-                    <span style={{ fontSize: 13, fontWeight: 600, color: ST[o.status].color }}>{ST[o.status].label}</span>
-                    <span className="fd-card-how">{o.paid ? 'Paid' : `${money(o.total)} due at pickup`}{o.kind === 'weekly' ? ' · Weekly form' : ''}</span>
+                  <button key={o.id} type="button" className={'fd-card fd-line' + (o.status === 'request' ? ' attn' : '') + (flash === o.id ? ' flash' : '')} style={{ opacity: filter && filter !== o.status ? 0.3 : 1 }} onClick={() => setOpen(o.id)}>
+                    <span className="fd-line-who">{o.name}</span>
+                    <span className="fd-line-what">{o.item}</span>
+                    <span className="fd-line-st" style={{ color: ST[o.status].color }}><i style={{ background: ST[o.status].color }} />{ST[o.status].label}</span>
+                    <span className="fd-line-pay">{o.paid ? 'Paid' : 'Due at pickup'}{o.kind === 'weekly' ? <small>Weekly form</small> : null}</span>
+                    <b className="fd-line-sum">{money(o.total)}</b>
                   </button>
                 ))}
+                </div>
               </section>
             );
           })}
@@ -669,7 +673,7 @@ function Requests({ orders, update, setToast, mail, setOpen, setComposeFor, adva
             <article key={o.id} className="fd-req">
               <div style={{ flex: '1 1 340px', minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                  <h2 className="fd-serif" style={{ margin: 0, fontSize: 28 }}>{o.name} <span style={{ color: '#B30E14', fontStyle: 'italic' }}>{money(o.total)}</span></h2>
+                  <h2 className="fd-serif" style={{ margin: 0, fontSize: 24 }}>{o.name} <span className="fd-req-sum">{money(o.total)}</span></h2>
                   <span style={{ fontSize: 13, color: '#6A3A31' }}>{o.received}</span>
                 </div>
                 <dl className="fd-facts">

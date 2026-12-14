@@ -136,3 +136,141 @@ body{background:var(--st-cream)}
 
 /* Keyboard focus, everywhere */
 .fd :focus-visible{outline:2px solid var(--st-red);outline-offset:2px;border-radius:8px}
+
+/* =====================================================================
+   This week, set as a run sheet: one column of pickups, each a short
+   ledger of orders. No cards inside cards, no stat tiles.
+   ===================================================================== */
+.fd-board{gap:28px;margin-top:28px}
+.fd-days{display:flex!important;flex-direction:column;gap:14px;flex:1 1 640px}
+.fd-day.fd-run{padding:0;border-radius:12px;overflow:hidden;min-height:0;box-shadow:none}
+.fd-day.fd-run.today{box-shadow:inset 3px 0 0 var(--st-red)}
+.fd-run-h{display:grid;grid-template-columns:minmax(150px,auto) 1fr auto;align-items:baseline;gap:4px 20px;padding:15px 20px 13px;border-bottom:1px solid var(--st-line)}
+.fd-run-date{margin:0;font-family:'Lato',system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--st-muted);white-space:nowrap}
+.fd-run-date .fd-serif{font-family:'Fraunces Variable',Georgia,serif;font-weight:440;font-size:21px;letter-spacing:-.012em;color:var(--st-ink);margin-left:4px}
+.fd-day.today .fd-run-dow{color:var(--st-red)}
+.fd-run-where{margin:0;font-size:14.5px;font-weight:600;color:var(--st-ink);min-width:0}
+.fd-run-where span{font-weight:400;color:var(--st-muted);margin-left:10px}
+.fd-run-count{margin:0;font-size:13.5px;color:var(--st-muted);white-space:nowrap}
+
+.fd-run-list{display:flex;flex-direction:column}
+.fd-card.fd-line{display:grid;grid-template-columns:minmax(130px,1.1fr) minmax(0,2fr) 120px 120px 64px;align-items:center;gap:16px;margin:0;padding:13px 20px;border:0;border-radius:0;background:#fff;box-shadow:none;text-align:left;transition:background .12s}
+.fd-card.fd-line+.fd-card.fd-line{border-top:1px solid #F0EAE2}
+.fd-card.fd-line:hover{background:#FBF9F6}
+.fd-card.fd-line.attn{background:#FFFBF2;box-shadow:inset 3px 0 0 #D9A441}
+.fd-line-who{font-weight:700;font-size:15px;color:var(--st-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-line-what{font-size:14.5px;color:#4A3530;line-height:1.4}
+.fd-line-st{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.fd-line-st i{width:7px;height:7px;border-radius:50%;flex:none}
+.fd-line-pay{font-size:13.5px;color:var(--st-muted);line-height:1.3}
+.fd-line-pay small{display:block;font-size:12.5px;color:#9A8680}
+.fd-line-sum{text-align:right;font-size:15px;font-weight:700;color:var(--st-ink)}
+@media (max-width:900px){
+  .fd-card.fd-line{grid-template-columns:1fr auto;gap:4px 12px}
+  .fd-line-who{grid-column:1}.fd-line-sum{grid-column:2;grid-row:1}
+  .fd-line-what{grid-column:1/-1}
+  .fd-line-st,.fd-line-pay{grid-column:auto}
+  .fd-line-pay small{display:inline;margin-left:6px}
+  .fd-run-h{grid-template-columns:1fr auto}.fd-run-where{grid-column:1/-1;grid-row:2}
+}
+
+/* Status strip: one ruled bar instead of four stat tiles */
+.fd-steps{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;margin-top:28px;background:#fff;border:1px solid var(--st-line);border-radius:12px;overflow:hidden}
+.fd-step{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:baseline;background:transparent!important;border:0!important;border-radius:0!important;padding:14px 18px 15px!important}
+.fd-step+.fd-step{box-shadow:inset 1px 0 0 var(--st-line)}
+.fd-step::after{display:none!important}
+.fd-step .n{grid-row:1/3;font-size:30px!important;line-height:1;font-weight:400;align-self:center}
+.fd-step b{margin:0!important;font-size:14.5px!important;color:var(--st-ink)}
+.fd-step>span:last-child{font-size:13px;color:var(--st-muted)}
+.fd-step:hover{background:#FBF9F6!important}
+.fd-step[aria-pressed=true]{background:var(--st-fill)!important;box-shadow:inset 0 -2px 0 var(--st-ink)!important}
+.fd-steps+.fd-note{margin-top:10px;font-size:13px;color:#8C7770}
+@media (max-width:760px){.fd-steps{grid-template-columns:repeat(2,1fr)}.fd-step:nth-child(3){box-shadow:inset 0 1px 0 var(--st-line)}.fd-step:nth-child(4){box-shadow:inset 1px 0 0 var(--st-line),inset 0 1px 0 var(--st-line)}}
+
+/* Needs you: a plain margin column, neutral buttons, color only in the small headings */
+.fd-panel{flex:0 1 320px;background:transparent!important;border:0!important;padding:0!important}
+.fd-panel>h2{font-size:21px!important;letter-spacing:-.012em;padding:2px 2px 0}
+.fd-panel>h2 span{margin-left:6px}
+.fd-group{background:#fff;border:1px solid var(--st-line);border-radius:12px;padding:12px 16px 4px;margin-top:12px}
+.fd-group h3{font-size:13px!important;letter-spacing:0}
+.fd-row b{font-size:14.5px}
+.fd-panel .fd-btn.sm,.fd-panel .fd-btn.sm.primary,.fd-panel .fd-btn.sm.green,.fd-panel .fd-btn.sm.gold{min-height:32px;padding:0 12px;font-size:13.5px;background:#fff;color:var(--st-ink);box-shadow:inset 0 0 0 1px #DCD2C6;border-radius:7px}
+.fd-panel .fd-btn.sm:hover{background:var(--st-fill)}
+.fd-panel .fd-btn.sm.primary{color:var(--st-red);box-shadow:inset 0 0 0 1px #E2C3BE}
+.fd-panel .fd-new{border-radius:5px}
+
+/* Header: fewer outlines; quiet tagline; controls read as one toolbar */
+.fd-word{font-size:21px;letter-spacing:.04em}
+.fd-band .fd-status{font-family:'Lato',system-ui,sans-serif;font-style:normal;font-size:13px}
+.fd-band .fd-searchbtn,.fd-band .fd-iconbtn{background:rgba(255,255,255,.10);box-shadow:none}
+.fd-band .fd-iconbtn{border-radius:8px;width:36px;height:36px}
+.fd-band .fd-searchbtn:hover,.fd-band .fd-iconbtn:hover,.fd-band .fd-iconbtn[aria-expanded=true],.fd-band .fd-iconbtn[aria-current=page]{background:rgba(255,255,255,.2);color:#fff}
+.fd-band .fd-searchbtn{justify-content:flex-start;color:rgba(255,243,227,.85)}
+@media (min-width:761px){.fd-band .fd-searchbtn{min-width:200px}}
+.fd-band .fd-searchbtn kbd{margin-left:auto;background:transparent;border:0;color:rgba(255,243,227,.6)}
+.fd-band .fd-switch{font-size:13.5px}
+.fd-band .fd-link{font-size:13.5px;text-decoration:none;opacity:.85}
+.fd-band .fd-link:hover{opacity:1;text-decoration:underline}
+.fd-band .fd-bdot{box-shadow:0 0 0 2px #A90E14}
+
+/* ---- Across every tab ---- */
+/* No staggered entrances: pages appear at once, like a tool should */
+.fd-tiles>.fd-tile,.fd-steps>.fd-step,.fd-days>.fd-day,.fd-wins>section,.fd-camps>article,.fd-revs>article,.fd-tiles2>.fd-item,.fd-kb>.fd-kcol{animation:none!important}
+.fd-fade{animation-duration:.18s}
+
+/* Figures rows: one ruled strip, not a row of stat cards */
+.fd-tiles{gap:0!important;background:#fff;border:1px solid var(--st-line);border-radius:12px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}
+.fd-tile{border:0!important;border-radius:0!important;background:transparent!important;padding:14px 18px 15px!important;box-shadow:inset 1px 0 0 var(--st-line)}
+.fd-tile:first-child{box-shadow:none}
+.fd-tile .fd-dot{font-size:13px;font-weight:700}
+.fd-tile .fd-dot i{width:6px;height:6px}
+.fd-tile .fd-serif{font-size:28px!important;line-height:1.15!important}
+.fd-tile small{color:var(--st-muted);font-size:12.5px}
+
+/* Section sub-pages: quiet text tabs, the current one underlined */
+.fd-parts{gap:22px!important;border-bottom:1px solid var(--st-line)!important;padding-bottom:0!important;margin:-6px 0 26px!important}
+.fd-parts button{background:none!important;border-radius:0!important;padding:8px 0 11px!important;color:var(--st-muted)!important;font-size:14.5px;box-shadow:none}
+.fd-parts button:hover{color:var(--st-ink)!important}
+.fd-parts button[aria-selected=true]{color:var(--st-ink)!important;box-shadow:inset 0 -2px 0 var(--st-ink)}
+.fd-parts .fd-badge{background:var(--st-red);color:#fff}
+
+/* Row actions: outlined, colour kept in the label so a list isn't a wall of buttons */
+.fd-btn.sm{min-height:32px;padding:0 12px;font-size:13.5px;border-radius:7px}
+.fd-btn.sm.primary,.fd-btn.sm.green,.fd-btn.sm.gold{background:#fff;box-shadow:inset 0 0 0 1px #DCD2C6}
+.fd-btn.sm.primary{color:var(--st-red)}
+.fd-btn.sm.green{color:#2E7D4F}
+.fd-btn.sm.gold{color:#9C6618}
+.fd-btn.sm.primary:hover,.fd-btn.sm.green:hover,.fd-btn.sm.gold:hover{background:var(--st-fill)}
+.fd-btn.green:not(.sm){background:#2E7D4F}.fd-btn.gold:not(.sm){background:#9C6618}
+
+/* New orders: the total sits beside the name, not as a red italic flourish */
+.fd-req-sum{font-family:'Lato',system-ui,sans-serif;font-size:16px;font-weight:700;color:var(--st-muted);margin-left:6px;letter-spacing:0}
+
+/* Inbox: Kathy's replies on a light warm sheet, not a dark slab */
+.fd-bub{border-radius:10px}
+.fd-bub.in{background:#fff;box-shadow:inset 0 0 0 1px var(--st-line);border-bottom-left-radius:3px}
+.fd-bub.out{background:#F6EAE6;color:var(--st-ink);border-bottom-right-radius:3px}
+.fd-bub.out .fd-bch{color:var(--st-red)!important}
+.fd-bub.out *{color:inherit}
+
+/* Customers: the regulars panel as a calm summary */
+.fd-hero.pink{background:#fff;border:1px solid var(--st-line)}
+.fd-hero.dark{background:#3A1A17}
+.fd-wins>section{background:#fff;border:1px solid var(--st-line);border-radius:12px;box-shadow:none}
+
+/* Fewer red marks: red means "act on this", so counts, prices and headings go to ink */
+.fd-count{color:var(--st-ink)!important;font-size:20px!important}
+.fd-pday h3{color:var(--st-ink)!important;font-size:14.5px}
+.fd-price{color:var(--st-muted)!important;font-family:'Lato',system-ui,sans-serif!important;font-size:15px!important;background:#fff;box-shadow:inset 0 0 0 1px var(--st-line);border-radius:7px}
+.fd-price input{font-weight:700;color:var(--st-ink)}
+.fd-price:focus-within{box-shadow:inset 0 0 0 1px #B9A79E,0 0 0 3px rgba(179,14,20,.10)}
+.fd-table th{background:#FBF9F6;color:var(--st-muted);font-size:12.5px;font-weight:700;border-bottom:1px solid var(--st-line)}
+.fd-table td{border-top-color:#F0EAE2}
+.fd-wins h3 .fd-serif{color:var(--st-ink)!important;font-size:30px!important}
+.fd-pchips button[aria-pressed=true]{background:var(--st-ink)}
+
+/* Phone bottom bar on paper, with a fine top rule */
+@media (max-width:760px){
+  .fd-mnav{background:rgba(250,247,242,.96)!important;box-shadow:0 -1px 0 var(--st-line)!important}
+  .fd-word{font-size:18px}
+}
