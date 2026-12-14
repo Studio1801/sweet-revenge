@@ -49,7 +49,7 @@ const SEED_MAIL = {
 };
 
 const ST = {
-  request: { label: 'New order', short: 'New', color: '#C22A8E', step: 1, hint: 'Confirm it' },
+  request: { label: 'New order', short: 'New', color: '#B30E14', step: 1, hint: 'Confirm it' },
   baking: { label: 'To bake', short: 'Baking', color: '#2E7D4F', step: 2, hint: 'On the bake list' },
   ready: { label: 'Ready', short: 'Ready', color: '#1D6E7A', step: 3, hint: 'Boxed, waiting' },
   done: { label: 'Picked up', short: 'Done', color: '#8C7A82', step: 4, hint: 'All done' }
@@ -145,7 +145,7 @@ export function BusyButton({ onClick, children, busyText = 'Working', className 
 export function Switch({ on, onClick, label }) {
   return (
     <button type="button" role="switch" aria-checked={!!on} aria-label={label} className="fd-switch" onClick={onClick}>
-      <span className="track" style={{ background: on ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: on ? 19 : 3 }} /></span>
+      <span className="track" style={{ background: on ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: on ? 19 : 3 }} /></span>
     </button>
   );
 }
@@ -158,13 +158,13 @@ export function useExit(onClose) {
 }
 
 function Bars({ status }) {
-  const n = ST[status].step, c = status === 'done' ? '#CDBFC9' : ST[status].color;
+  const n = ST[status].step, c = status === 'done' ? '#CCC7C0' : ST[status].color;
   return (<div className="fd-bars" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} style={{ background: i <= n ? c : undefined }} />)}</div>);
 }
 export function Dot({ status }) {
   return <span className="fd-dot" style={{ color: ST[status].color }}><i style={{ background: ST[status].color }} />{ST[status].label}</span>;
 }
-export function Ring({ pct, size = 120, stroke = 12, color = '#C22A8E', track = '#F6D6E9', children }) {
+export function Ring({ pct, size = 120, stroke = 12, color = '#B30E14', track = '#F1E8DB', children }) {
   const [shown, setShown] = useState(reduced() ? pct : 0);
   useEffect(() => { const t = setTimeout(() => setShown(pct), 60); return () => clearTimeout(t); }, [pct]);
   const r = (size - stroke) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, shown));
@@ -359,7 +359,7 @@ export default function Dashboard() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></svg>
               </button>
               <button type="button" role="switch" aria-checked={taking} onClick={() => { setTaking(!taking); setToast(taking ? 'Pre-orders paused. The site now says pre-orders are closed.' : 'Taking pre-orders again.'); }} className="fd-switch">
-                <span className="track" style={{ background: taking ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: taking ? 19 : 3 }} /></span>
+                <span className="track" style={{ background: taking ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: taking ? 19 : 3 }} /></span>
                 <span className="lbl">{taking ? 'Taking pre-orders' : 'Pre-orders paused'}</span>
               </button>
               <a href="/" target="_blank" rel="noreferrer" className="fd-link fd-desk">View site</a>
@@ -566,7 +566,7 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
       <div className="fd-steps">
         {steps.map(({ k, n }) => (
           <button key={k} type="button" className="fd-step" aria-pressed={filter === k} onClick={() => setFilter(filter === k ? null : k)}>
-            <span className="fd-serif n" style={{ color: n ? ST[k].color : '#C9AEC0' }}><Num v={n} /></span>
+            <span className="fd-serif n" style={{ color: n ? ST[k].color : '#C0A9A4' }}><Num v={n} /></span>
             <b>{ST[k].label}</b>
             <span>{ST[k].hint}</span>
           </button>
@@ -576,7 +576,7 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
 
       <div className="fd-board">
         <div className="fd-days">
-          {shown.length === 0 && <section className="fd-day"><p style={{ margin: 0, fontSize: 15, color: '#8A446E' }}>No pickups coming up. New orders from the site show here.</p></section>}
+          {shown.length === 0 && <section className="fd-day"><p style={{ margin: 0, fontSize: 15, color: '#804E44' }}>No pickups coming up. New orders from the site show here.</p></section>}
           {shown.map((s) => {
             const list = s.orders.sort((a, b) => String(a.name).localeCompare(b.name));
             const isToday = s.m === TODAY.m && s.d === TODAY.d;
@@ -585,7 +585,7 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
             return (
               <section key={s.key} className={'fd-day' + (isToday ? ' today' : '')}>
                 <h2 className="fd-serif" style={{ margin: 0, fontSize: 24 }}>{isToday ? 'Today' : dayLabel(s.m, s.d, true)}</h2>
-                <p style={{ margin: '2px 0 0', fontSize: 13, color: '#8A446E' }}>{LOCATIONS[s.loc].long} · {slotWindow(sl || { from: s.time, to: s.to })}</p>
+                <p style={{ margin: '2px 0 0', fontSize: 13, color: '#804E44' }}>{LOCATIONS[s.loc].long} · {slotWindow(sl || { from: s.time, to: s.to })}</p>
                 <div className="fd-cap"><span><b>{list.length}</b> order{list.length === 1 ? '' : 's'}</span><span className="muted">{n} pie{n === 1 ? '' : 's'} to hand over</span></div>
                 {list.map((o) => (
                   <button key={o.id} type="button" className={'fd-card' + (o.status === 'request' ? ' attn' : '') + (flash === o.id ? ' flash' : '')} style={{ opacity: filter && filter !== o.status ? 0.3 : 1 }} onClick={() => setOpen(o.id)}>
@@ -602,10 +602,10 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
         </div>
 
         <aside className="fd-panel" aria-label="Needs you">
-          <h2 className="fd-serif" style={{ margin: 0, fontSize: 25 }}>Needs you <span style={{ fontFamily: "'Hanken Grotesk', sans-serif", fontSize: 13, color: '#8A446E' }}>{needCount} thing{needCount === 1 ? '' : 's'}</span></h2>
+          <h2 className="fd-serif" style={{ margin: 0, fontSize: 25 }}>Needs you <span style={{ fontFamily: "'Lato', sans-serif", fontSize: 13, color: '#804E44' }}>{needCount} thing{needCount === 1 ? '' : 's'}</span></h2>
           {requests.length > 0 && (
             <div className="fd-group">
-              <h3 style={{ color: '#C22A8E' }}>Confirm these</h3>
+              <h3 style={{ color: '#B30E14' }}>Confirm these</h3>
               {requests.map((o) => (
                 <div className="fd-row" key={o.id}>
                   <span style={{ minWidth: 0 }}><b>{first(o.name)} {o.rv === 'replied' && <span className="fd-new">Replied</span>}</b><small>{o.item.length > 40 ? o.item.slice(0, 38) + '...' : o.item}. {dayLabel(o.m, o.d)}, {LOCATIONS[o.loc].name}</small></span>
@@ -616,7 +616,7 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
           )}
           {waiting.length > 0 && (
             <div className="fd-group">
-              <h3 style={{ color: '#7A3C63' }}>Waiting on their reply</h3>
+              <h3 style={{ color: '#71453C' }}>Waiting on their reply</h3>
               {waiting.map((o) => (
                 <div className="fd-row" key={o.id}>
                   <span style={{ minWidth: 0 }}><b>{first(o.name)}</b><small>You asked a question. Confirm when they answer.</small></span>
@@ -642,7 +642,7 @@ function Week({ orders, pre, advance, setOpen, setToast, go, setShowAuto, setCom
               <div className="fd-row"><span style={{ minWidth: 0 }}><b>{unpaid.length} order{unpaid.length === 1 ? '' : 's'}</b><small>{cents(unpaid.reduce((a, o) => a + o.total, 0))} still to collect</small></span><button type="button" className="fd-btn sm green" onClick={() => go('pickups')}>Pickups</button></div>
             </div>
           )}
-          {needCount === 0 && <p style={{ fontSize: 14, color: '#8A446E' }}>All caught up.</p>}
+          {needCount === 0 && <p style={{ fontSize: 14, color: '#804E44' }}>All caught up.</p>}
           <button type="button" className="fd-more" onClick={() => go('bake')}>Open the bake list ›</button>
           <button type="button" className="fd-more" onClick={() => go('customers')}>Thank your regulars ›</button>
         </aside>
@@ -663,7 +663,7 @@ function Requests({ orders, update, setToast, mail, setOpen, setComposeFor, adva
           <p className="fd-sub">From the weekly order form on your site. Check the pickup, then confirm. Online pre-orders go straight to the bake list.</p>
         </div>
       </div>
-      {list.length === 0 && <div className="fd-empty"><p className="fd-serif" style={{ fontSize: 26, margin: 0 }}>All caught up.</p><p style={{ margin: '6px 0 0', color: '#8A446E' }}>New weekly orders land here.</p></div>}
+      {list.length === 0 && <div className="fd-empty"><p className="fd-serif" style={{ fontSize: 26, margin: 0 }}>All caught up.</p><p style={{ margin: '6px 0 0', color: '#804E44' }}>New weekly orders land here.</p></div>}
       <div style={{ display: 'grid', gap: 14, marginTop: 24 }}>
         {list.map((o) => {
           const done = sent[o.id];
@@ -671,8 +671,8 @@ function Requests({ orders, update, setToast, mail, setOpen, setComposeFor, adva
             <article key={o.id} className="fd-req">
               <div style={{ flex: '1 1 340px', minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                  <h2 className="fd-serif" style={{ margin: 0, fontSize: 28 }}>{o.name} <span style={{ color: '#C22A8E', fontStyle: 'italic' }}>{money(o.total)}</span></h2>
-                  <span style={{ fontSize: 13, color: '#8A446E' }}>{o.received}</span>
+                  <h2 className="fd-serif" style={{ margin: 0, fontSize: 28 }}>{o.name} <span style={{ color: '#B30E14', fontStyle: 'italic' }}>{money(o.total)}</span></h2>
+                  <span style={{ fontSize: 13, color: '#804E44' }}>{o.received}</span>
                 </div>
                 <dl className="fd-facts">
                   <div><dt>Pickup</dt><dd>{dayLabel(o.m, o.d, true)}</dd></div>
@@ -744,8 +744,8 @@ function Calendar({ orders, setOpen, pre, setToast, setShowNew }) {
       </div>
 
       <div className="fd-tiles" key={'t' + m}>
-        {[['#C22A8E', 'Orders', <Num v={all.length} />, `${all.filter((o) => o.status === 'request').length} to confirm`], ['#2E7D4F', 'Sales', <Num v={total} f={money} />, 'Counted by pickup date'], ['#B7791F', 'Busiest day', counts[busiest - 1] ? `${MNAME[m].slice(0, 3)} ${busiest}` : 'None yet', counts[busiest - 1] ? `${counts[busiest - 1]} orders` : ''], ['#1D6E7A', 'Pies', <Num v={piecesOf(all)} />, 'To bake and hand out']].map(([c, t, v, s]) => (
-          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#4A1F3B' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{v}</span><small>{s}</small></div>
+        {[['#B30E14', 'Orders', <Num v={all.length} />, `${all.filter((o) => o.status === 'request').length} to confirm`], ['#2E7D4F', 'Sales', <Num v={total} f={money} />, 'Counted by pickup date'], ['#B7791F', 'Busiest day', counts[busiest - 1] ? `${MNAME[m].slice(0, 3)} ${busiest}` : 'None yet', counts[busiest - 1] ? `${counts[busiest - 1]} orders` : ''], ['#1D6E7A', 'Pies', <Num v={piecesOf(all)} />, 'To bake and hand out']].map(([c, t, v, s]) => (
+          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#3B1A16' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{v}</span><small>{s}</small></div>
         ))}
       </div>
 
@@ -796,7 +796,7 @@ function Calendar({ orders, setOpen, pre, setToast, setShowNew }) {
             {selList.length === 0 && <div className="fd-dayp-empty"><span className="fd-serif">Nothing to hand out</span><small>{isPastDay(sel) ? 'A quiet day.' : selSlotsOpen.length ? 'Orders will show here as they come in.' : 'No pickup slot on this day.'}</small></div>}
             {selSlots.map((s) => (
               <React.Fragment key={s.key}>
-                <p className="fd-note" style={{ margin: '10px 0 2px', fontWeight: 700, color: '#7A3C63' }}>{LOCATIONS[s.loc].name}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
+                <p className="fd-note" style={{ margin: '10px 0 2px', fontWeight: 700, color: '#71453C' }}>{LOCATIONS[s.loc].name}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
                 {s.orders.map((o) => (
                   <button key={o.id} type="button" className="fd-dcard" onClick={() => setOpen(o.id)} style={{ '--c': ST[o.status].color }}>
                     <span className="ph">{initials(o.name)}</span>
@@ -882,7 +882,7 @@ function AllOrders({ orders, setOpen, setShowNew }) {
 /* ---------- Customers and rewards ---------- */
 const PAST = { 'leilani.k@example.com': [3, 210, 'Mar 14'], 'kainoa.silva@example.com': [2, 95, 'Jun 2'], 'rachel.ota@example.com': [4, 120, 'Jan 9'], 'marcus.lee@example.com': [3, 90, 'Apr 5'], 'pua.h@example.com': [1, 60, 'Nov 25'], 'keoni.ito@example.com': [1, 30, 'Aug 20'] };
 const PTS_FOR = 150, REWARD = 10;
-const LEVELS = [['Pie fanatic', 300, '#C22A8E', '$300 and up'], ['Regular', 100, '#B7791F', '$100 to $299'], ['New face', 0, '#C98FB3', 'Under $100']];
+const LEVELS = [['Pie fanatic', 300, '#B30E14', '$300 and up'], ['Regular', 100, '#B7791F', '$100 to $299'], ['New face', 0, '#C09087', 'Under $100']];
 const levelOf = (spent) => LEVELS.find((l) => spent >= l[1]);
 
 function Customers({ setToast, orders, setOpen }) {
@@ -911,7 +911,7 @@ function Customers({ setToast, orders, setOpen }) {
   const send = (id, msg) => { setDone({ ...done, [id]: true }); setToast(msg); };
   const redeem = (c) => { setUsed({ ...used, [c.email]: (used[c.email] || 0) + 1 }); setToast({ msg: `$${REWARD} off used for ${first(c.name)}. Take it off their next order.`, undo: () => { setUsed((u) => ({ ...u, [c.email]: Math.max(0, (u[c.email] || 1) - 1) })); setToast('Undone.'); } }); };
   const wins = [
-    { title: 'Weekly regulars', color: '#C22A8E', sub: 'Ordered most weeks this fall and nothing in for the next pickup yet.', btn: 'Send text', cls: 'primary', items: [['b1', 'Rachel Ota', 'Every Wednesday at Blaisdell', 'Rachel'], ['b2', 'Marcus Lee', 'Curry pies, 4 orders', 'Marcus']] },
+    { title: 'Weekly regulars', color: '#B30E14', sub: 'Ordered most weeks this fall and nothing in for the next pickup yet.', btn: 'Send text', cls: 'primary', items: [['b1', 'Rachel Ota', 'Every Wednesday at Blaisdell', 'Rachel'], ['b2', 'Marcus Lee', 'Curry pies, 4 orders', 'Marcus']] },
     { title: `$${REWARD} off waiting`, color: '#2E7D4F', sub: 'Earned a reward and may not know it. Telling them brings them back.', btn: 'Let them know', cls: 'green', items: ready.slice(0, 3).map((c) => ['rw' + c.email, c.name, `${c.pts} points, ${c.rewards} reward${c.rewards > 1 ? 's' : ''}`, first(c.name)]) },
     { title: 'Gone quiet', color: '#B7791F', sub: 'Regulars with no order in over 2 months.', btn: 'Say hi', cls: 'gold', items: [['q1', 'Pua Hanohano', 'Last order Nov 25', 'Pua'], ['q2', 'Keoni Ito', 'Last order Aug 20', 'Keoni']] }
   ];
@@ -922,14 +922,14 @@ function Customers({ setToast, orders, setOpen }) {
         <section className="fd-hero pink">
           <Ring pct={pct} size={150} stroke={16}><span className="fd-serif" style={{ fontSize: 36 }}><Num v={Math.round(pct * 100)} f={(n) => Math.round(n) + '%'} /></span></Ring>
           <div>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#C22A8E' }}>Your regulars</p>
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#B30E14' }}>Your regulars</p>
             <h1 className="fd-serif" style={{ margin: '8px 0 0', fontSize: 'clamp(30px,3.2vw,42px)', lineHeight: 1.08 }}>{Math.round(pct * 100)}% of your sales come from people who came back.</h1>
-            <p style={{ margin: '14px 0 0', fontSize: 15.5, lineHeight: 1.55, color: '#7A3C63' }}>{reps.length} of your {people.length} customers ordered more than once. Every dollar they pay is a point, and {PTS_FOR} points is ${REWARD} off their next order.</p>
+            <p style={{ margin: '14px 0 0', fontSize: 15.5, lineHeight: 1.55, color: '#71453C' }}>{reps.length} of your {people.length} customers ordered more than once. Every dollar they pay is a point, and {PTS_FOR} points is ${REWARD} off their next order.</p>
           </div>
         </section>
         <section className="fd-box">
           <h2 className="fd-serif" style={{ margin: 0, fontSize: 26 }}>The levels</h2>
-          <p style={{ margin: '4px 0 6px', fontSize: 14, color: '#8A446E' }}>Customers move up as they spend. Their level shows on every order.</p>
+          <p style={{ margin: '4px 0 6px', fontSize: 14, color: '#804E44' }}>Customers move up as they spend. Their level shows on every order.</p>
           {LEVELS.map(([n, min, c, r]) => {
             const ls = people.filter((x) => x.lvl[0] === n).sort((a, b) => b.spent - a.spent);
             return (
@@ -947,12 +947,12 @@ function Customers({ setToast, orders, setOpen }) {
         {wins.map((w) => (
           <section className="fd-box" key={w.title}>
             <h3 style={{ margin: 0, display: 'flex', alignItems: 'baseline', gap: 10, fontSize: 17 }}><span className="fd-serif" style={{ fontSize: 38, color: w.color, fontWeight: 400 }}>{w.items.length}</span>{w.title}</h3>
-            <p style={{ margin: '4px 0 10px', fontSize: 14, color: '#8A446E', lineHeight: 1.5 }}>{w.sub}</p>
+            <p style={{ margin: '4px 0 10px', fontSize: 14, color: '#804E44', lineHeight: 1.5 }}>{w.sub}</p>
             {w.items.length === 0 && <p className="fd-note">Nothing right now.</p>}
             {w.items.map(([id, a, b, who]) => (
               <div className="fd-row" key={id}>
                 <span style={{ minWidth: 0 }}><b>{a}</b><small>{b}</small></span>
-                {done[id] ? <span style={{ fontSize: 13, color: '#8A446E' }}>Sent</span> : <button type="button" className={'fd-btn sm ' + w.cls} onClick={() => send(id, `Text sent to ${who}.`)}>{w.btn}</button>}
+                {done[id] ? <span style={{ fontSize: 13, color: '#804E44' }}>Sent</span> : <button type="button" className={'fd-btn sm ' + w.cls} onClick={() => send(id, `Text sent to ${who}.`)}>{w.btn}</button>}
               </div>
             ))}
           </section>
@@ -973,7 +973,7 @@ function Customers({ setToast, orders, setOpen }) {
       </div>
 
       <div id="all-customers" className="fd-head" style={{ marginTop: 40 }}>
-        <h2 className="fd-serif" style={{ margin: 0, fontSize: 28 }}>All customers <span style={{ fontFamily: "'Hanken Grotesk', sans-serif", fontSize: 14, color: '#8A446E' }}>{people.length}</span></h2>
+        <h2 className="fd-serif" style={{ margin: 0, fontSize: 28 }}>All customers <span style={{ fontFamily: "'Lato', sans-serif", fontSize: 14, color: '#804E44' }}>{people.length}</span></h2>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <input className="fd-search" placeholder="Search name, phone or email" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search customers" />
           <div className="fd-seg" style={{ flex: 'none' }}>{Object.entries(SORTS).map(([k, [l]]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}{k === 'reward' && ready.length ? ` ${ready.length}` : ''}</button>)}</div>
@@ -1012,7 +1012,7 @@ function CustProfile({ c, close: onClose, redeem, setOpen, setToast }) {
         <button type="button" className="fd-round sm" aria-label="Close" style={{ float: 'right' }} onClick={close}>×</button>
         <span className="fd-av lg">{initials(c.name)}</span>
         <h2 className="fd-serif" style={{ margin: '12px 0 4px', fontSize: 34, lineHeight: 1.05 }}>{c.name}</h2>
-        <p style={{ margin: 0, color: '#8A446E', fontSize: 14.5 }}><span className="fd-lvtag" style={{ '--lc': c.lvl[2] }}>{c.lvl[0]}</span> {c.n} orders{c.since ? `, first one ${c.since}` : ''}</p>
+        <p style={{ margin: 0, color: '#804E44', fontSize: 14.5 }}><span className="fd-lvtag" style={{ '--lc': c.lvl[2] }}>{c.lvl[0]}</span> {c.n} orders{c.since ? `, first one ${c.since}` : ''}</p>
         <div className="fd-ptcard">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}><span className="fd-serif" style={{ fontSize: 48, lineHeight: 1 }}><Num v={c.pts} /></span><small>points</small></div>
           <div className="fd-ptsbar big"><i style={{ width: `${((c.pts % PTS_FOR) / PTS_FOR) * 100}%` }} /></div>
@@ -1099,30 +1099,30 @@ function Money({ orders, setOpen }) {
           <div className="fd-months">
             {[9, 10, 11, 12].map((m) => <button key={m} type="button" aria-pressed={month === m} onClick={() => setMonth(m)}>{MONTHS[m - 1]}</button>)}
           </div>
-          <p style={{ margin: '22px 0 0', fontSize: 14, fontWeight: 600, color: '#F2BFDF' }}>{month === 12 ? 'Booked for December' : `${MONTHS[month - 1]} total`}</p>
+          <p style={{ margin: '22px 0 0', fontSize: 14, fontWeight: 600, color: '#E9DCC8' }}>{month === 12 ? 'Booked for December' : `${MONTHS[month - 1]} total`}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <span className="fd-serif" style={{ fontSize: 'clamp(56px,6vw,84px)', lineHeight: 1.05 }}><Num v={total} f={money} dur={900} key={month} /></span>
-            <span className="fd-delta" style={{ background: delta >= 0 ? '#D6F0DE' : '#F8D9E7', color: delta >= 0 ? '#1F6B3E' : '#9E1F74' }}>{delta >= 0 ? '▲' : '▼'} {Math.abs(delta)}% vs {MONTHS[(month + 10) % 12]}</span>
+            <span className="fd-delta" style={{ background: delta >= 0 ? '#D6F0DE' : '#F2EADF', color: delta >= 0 ? '#1F6B3E' : '#8E0B10' }}>{delta >= 0 ? '▲' : '▼'} {Math.abs(delta)}% vs {MONTHS[(month + 10) % 12]}</span>
           </div>
-          <p style={{ margin: '6px 0 0', fontSize: 15, color: '#F6DCED' }}>{month === 12 ? `${dec.length} orders so far, counted by pickup date. Holiday orders are still coming in.` : 'Counted by pickup date.'}</p>
+          <p style={{ margin: '6px 0 0', fontSize: 15, color: '#F3EBDF' }}>{month === 12 ? `${dec.length} orders so far, counted by pickup date. Holiday orders are still coming in.` : 'Counted by pickup date.'}</p>
           <svg viewBox={`-4 -22 ${W + 110} ${H + 50}`} className="fd-chart" role="img" aria-label={`${MONTHS[month - 1]} sales building up through the month`}>
             <line x1="0" x2={W} y1={y(goal)} y2={y(goal)} stroke="#E9B949" strokeDasharray="6 6" strokeWidth="1.5" />
             <text x={W + 8} y={y(goal) + 4} fill="#E9B949" fontSize="12" fontWeight="600">Goal {money(goal)}</text>
-            {todayX !== null && <><line x1={todayX} x2={todayX} y1={-8} y2={H} stroke="#C98FB3" strokeOpacity=".5" /><text x={todayX} y={-12} fill="#F6DCED" fontSize="11" textAnchor="middle" fontWeight="600">Today</text></>}
+            {todayX !== null && <><line x1={todayX} x2={todayX} y1={-8} y2={H} stroke="#C09087" strokeOpacity=".5" /><text x={todayX} y={-12} fill="#F3EBDF" fontSize="11" textAnchor="middle" fontWeight="600">Today</text></>}
             <path key={'a' + month} className="fd-fadein" d={stepPath(series.booked) + `V${H}H0Z`} fill="#fff" fillOpacity=".07" />
-            <path key={'p' + month} className="fd-draw" pathLength="1" d={stepPath(series.paidS)} fill="none" stroke="#F29BD2" strokeWidth="2" />
+            <path key={'p' + month} className="fd-draw" pathLength="1" d={stepPath(series.paidS)} fill="none" stroke="#DFCBAE" strokeWidth="2" />
             <path key={'b' + month} className="fd-draw" pathLength="1" d={stepPath(series.booked)} fill="none" stroke="#fff" strokeWidth="2.5" />
             <circle cx={W} cy={y(series.booked[days - 1])} r="4" fill="#fff" />
-            <text x={W + 8} y={y(series.booked[days - 1]) + 5} fill="#fff" fontSize="15" fontFamily="Instrument Serif">{money(series.booked[days - 1])}</text>
-            {month === 12 && <text x={W + 8} y={y(series.paidS[days - 1]) + 18} fill="#F29BD2" fontSize="11.5" fontWeight="600">{money(series.paidS[days - 1])} paid</text>}
-            {[1, 8, 15, 22, days].map((d) => <text key={d} x={x(d - 1)} y={H + 18} fill="#D9A9C8" fontSize="11" textAnchor="middle">{MONTHS[month - 1]} {d}</text>)}
+            <text x={W + 8} y={y(series.booked[days - 1]) + 5} fill="#fff" fontSize="15" fontFamily="Fraunces Variable">{money(series.booked[days - 1])}</text>
+            {month === 12 && <text x={W + 8} y={y(series.paidS[days - 1]) + 18} fill="#DFCBAE" fontSize="11.5" fontWeight="600">{money(series.paidS[days - 1])} paid</text>}
+            {[1, 8, 15, 22, days].map((d) => <text key={d} x={x(d - 1)} y={H + 18} fill="#D4C5AE" fontSize="11" textAnchor="middle">{MONTHS[month - 1]} {d}</text>)}
           </svg>
-          <div className="fd-key"><span><i style={{ background: '#fff' }} />Booked</span><span><i style={{ background: '#F29BD2' }} />Paid</span><span><i style={{ background: '#E9B949' }} />Goal</span></div>
+          <div className="fd-key"><span><i style={{ background: '#fff' }} />Booked</span><span><i style={{ background: '#DFCBAE' }} />Paid</span><span><i style={{ background: '#E9B949' }} />Goal</span></div>
         </section>
         <section className="fd-box" style={{ display: 'flex', flexDirection: 'column' }}>
-          <h2 style={{ margin: 0, fontSize: 15, color: '#8A446E' }}>{MONTHS[month - 1]} goal</h2>
+          <h2 style={{ margin: 0, fontSize: 15, color: '#804E44' }}>{MONTHS[month - 1]} goal</h2>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '16px 0' }}>
-            <Ring pct={pct} size={150} stroke={14}><span><span className="fd-serif" style={{ display: 'block', fontSize: 34 }}>{Math.round(pct * 100)}%</span><span style={{ fontSize: 12.5, color: '#8A446E' }}>of {money(goal)}</span></span></Ring>
+            <Ring pct={pct} size={150} stroke={14}><span><span className="fd-serif" style={{ display: 'block', fontSize: 34 }}>{Math.round(pct * 100)}%</span><span style={{ fontSize: 12.5, color: '#804E44' }}>of {money(goal)}</span></span></Ring>
           </div>
           <p style={{ margin: 0, textAlign: 'center', fontSize: 14.5, lineHeight: 1.5 }}>{total >= goal ? <b>Goal hit. Nice month.</b> : <><b>{money(goal - total)} to go.</b> About {Math.ceil((goal - total) / (avg || 40))} more orders at your {money(avg || 40)} average.</>}</p>
           <div style={{ marginTop: 14 }}>
@@ -1141,12 +1141,12 @@ function Money({ orders, setOpen }) {
         {[
           ['#2E7D4F', 'Paid', money(month === 12 ? decPaid : paid), 'Paid online or at pickup'],
           ['#B7791F', 'Still to collect', money(month === 12 ? decTotal - decPaid : 0), 'Pays at pickup'],
-          ['#4A1F3B', 'Orders', month === 12 ? dec.length : Math.round(total / 48), 'Pre-orders and weekly'],
-          ['#9E1F74', 'Average order', money(month === 12 ? avg : 48), 'Per order'],
+          ['#3B1A16', 'Orders', month === 12 ? dec.length : Math.round(total / 48), 'Pre-orders and weekly'],
+          ['#8E0B10', 'Average order', money(month === 12 ? avg : 48), 'Per order'],
           ['#1D6E7A', 'Weekly orders', month === 12 ? weeklyN : 31, 'From the weekly form'],
-          ['#C22A8E', 'Holiday pre-orders', month === 12 ? cents(holidaySales) : '$0', month === 12 ? `${holidayCount} orders, Dec 23 to 31` : 'None this month']
+          ['#B30E14', 'Holiday pre-orders', month === 12 ? cents(holidaySales) : '$0', month === 12 ? `${holidayCount} orders, Dec 23 to 31` : 'None this month']
         ].map(([c, a, b, s]) => (
-          <div className="fd-tile" key={a}><span className="fd-dot" style={{ color: '#4A1F3B' }}><i style={{ background: c }} />{a}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{b}</span><small>{s}</small></div>
+          <div className="fd-tile" key={a}><span className="fd-dot" style={{ color: '#3B1A16' }}><i style={{ background: c }} />{a}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{b}</span><small>{s}</small></div>
         ))}
       </div>
       <div className="fd-split" style={{ marginTop: 16 }}>
@@ -1161,20 +1161,20 @@ function Money({ orders, setOpen }) {
               </button>
             ))}
           </div>
-          <div className="fd-key" style={{ color: '#8A446E' }}><span><i style={{ background: '#4F1439' }} />Paid</span><span><i style={{ background: '#F4C6E0' }} />Booked, not paid yet</span></div>
+          <div className="fd-key" style={{ color: '#804E44' }}><span><i style={{ background: '#471215' }} />Paid</span><span><i style={{ background: '#ECE0CE' }} />Booked, not paid yet</span></div>
         </section>
         <section className="fd-box">
           <h2 className="fd-serif fd-h2">Where orders come from</h2>
           {srcs.map(([k, n, t]) => (
             <div key={k} style={{ padding: '8px 0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14.5 }}><b>{k}</b><span>{n} order{n === 1 ? '' : 's'}, {money(t)}</span></div>
-              <div className="fd-meter" style={{ marginTop: 6 }}><i style={{ width: `${(n / srcMax) * 100}%`, background: '#C22A8E' }} /></div>
+              <div className="fd-meter" style={{ marginTop: 6 }}><i style={{ width: `${(n / srcMax) * 100}%`, background: '#B30E14' }} /></div>
             </div>
           ))}
           <h3 className="fd-ed-h">By pickup spot</h3>
           {Object.values(LOCATIONS).map((l) => <div className="fd-kv" key={l.id}><span>{l.long}</span><b>{allM.filter((o) => o.loc === l.id).length}</b></div>)}
           <h3 className="fd-ed-h">Best sellers</h3>
-          <div className="fd-opts">{flav.map(([f, n]) => <span key={f} className="fd-opt" style={{ paddingRight: 13 }}>{f} <small style={{ color: '#8A446E' }}>{n}</small></span>)}</div>
+          <div className="fd-opts">{flav.map(([f, n]) => <span key={f} className="fd-opt" style={{ paddingRight: 13 }}>{f} <small style={{ color: '#804E44' }}>{n}</small></span>)}</div>
         </section>
       </div>
     </div>
@@ -1220,13 +1220,13 @@ function AutoModal({ auto, setAuto, close: onClose }) {
     <div className={'fd-overlay center' + (out ? ' out' : '')} onClick={close}>
       <div className="fd-modal" role="dialog" aria-modal="true" aria-label="Automatic messages" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="fd-round sm" aria-label="Close" style={{ float: 'right' }} onClick={close}>×</button>
-        <p style={{ margin: 0, fontSize: 13.5, fontWeight: 700, color: '#C22A8E' }}>Runs for you</p>
+        <p style={{ margin: 0, fontSize: 13.5, fontWeight: 700, color: '#B30E14' }}>Runs for you</p>
         <h2 className="fd-serif" style={{ margin: '4px 0 0', fontSize: 32 }}>Automatic messages</h2>
         <p style={{ margin: '4px 0 10px', fontSize: 14, color: '#2E7D4F', fontWeight: 600 }}>{n} of {AU.length} on</p>
         {AU.map(([k, t, d]) => (
           <div className="fd-row" key={k}>
             <span><b>{t}</b><small>{d}</small></span>
-            <button type="button" role="switch" aria-checked={!!auto[k]} aria-label={t} className="fd-switch" onClick={() => setAuto({ ...auto, [k]: !auto[k] })}><span className="track" style={{ background: auto[k] ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: auto[k] ? 19 : 3 }} /></span></button>
+            <button type="button" role="switch" aria-checked={!!auto[k]} aria-label={t} className="fd-switch" onClick={() => setAuto({ ...auto, [k]: !auto[k] })}><span className="track" style={{ background: auto[k] ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: auto[k] ? 19 : 3 }} /></span></button>
           </div>
         ))}
         <p className="fd-note">Every message still shows on the order, so you can always see what went out.</p>
@@ -1287,8 +1287,8 @@ function Drawer({ o, advance, setOpen, go, mail, auto, composeFor, setComposeFor
         <button type="button" className="fd-round sm" aria-label="Close" style={{ float: 'right' }} onClick={() => setOpen(null)}>×</button>
         <Dot status={o.status} />
         <h2 className="fd-serif" style={{ margin: '8px 0 0', fontSize: 34, lineHeight: 1.05 }}>{o.name}</h2>
-        <p style={{ margin: '6px 0 0', fontSize: 15, color: '#8A446E' }}>{dayLabel(o.m, o.d, true)}, {o.to ? `${o.time} to ${o.to}` : o.time} · {LOCATIONS[o.loc].name}</p>
-        {o.visits && <p style={{ margin: '2px 0 0', fontSize: 14, color: '#8A446E' }}>{o.visits === 2 ? '2nd' : o.visits === 3 ? '3rd' : `${o.visits}th`} order with you</p>}
+        <p style={{ margin: '6px 0 0', fontSize: 15, color: '#804E44' }}>{dayLabel(o.m, o.d, true)}, {o.to ? `${o.time} to ${o.to}` : o.time} · {LOCATIONS[o.loc].name}</p>
+        {o.visits && <p style={{ margin: '2px 0 0', fontSize: 14, color: '#804E44' }}>{o.visits === 2 ? '2nd' : o.visits === 3 ? '3rd' : `${o.visits}th`} order with you</p>}
         <div className={'fd-big' + (flash === o.id ? ' moved' : '')}>{steps.map((l, i) => <div key={l} className={i <= stepNow ? 'on' : ''}>{l}</div>)}</div>
 
         <div className="fd-acts">
@@ -1330,7 +1330,7 @@ function Drawer({ o, advance, setOpen, go, mail, auto, composeFor, setComposeFor
           {o.status !== 'done' && !o.paid && <button type="button" className="fd-btn sm green" style={{ marginTop: 10 }} onClick={() => { update(o.id, (x) => ({ paid: true, ...{ log: [...(x.log || []), [`Paid ${money(x.total)}`, `Dec ${TODAY.d}`]] } })); setToast(`${F}'s order marked paid.`); }}>Mark paid</button>}
         </div>}
         {o.note && !edit && <p className="fd-quote" style={{ marginTop: 14 }}>"{o.note}"</p>}
-        <h3 className="fd-dh">Your notes <small style={{ background: 'none', color: '#8A446E', padding: 0 }}>only you see these</small></h3>
+        <h3 className="fd-dh">Your notes <small style={{ background: 'none', color: '#804E44', padding: 0 }}>only you see these</small></h3>
         <textarea className="fd-in" rows={2} value={o.mine || ''} placeholder="Who's picking up, what to remember" onChange={(e) => update(o.id, { mine: e.target.value })} />
 
         <h3 className="fd-dh">Emails with {F} {o.mail?.length > 0 && <small>{o.mail.length}</small>}</h3>
@@ -1406,7 +1406,7 @@ function Holiday({ pre: raw, setPre, setToast, orders }) {
         </div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
           <button type="button" role="switch" aria-checked={raw.open} className="fd-switch" onClick={() => { set({ open: !raw.open }); setToast(raw.open ? 'Pre-orders closed on the site.' : 'Pre-orders open again.'); }}>
-            <span className="track" style={{ background: raw.open ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: raw.open ? 19 : 3 }} /></span><span>{raw.open ? 'Taking pre-orders' : 'Pre-orders closed'}</span>
+            <span className="track" style={{ background: raw.open ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: raw.open ? 19 : 3 }} /></span><span>{raw.open ? 'Taking pre-orders' : 'Pre-orders closed'}</span>
           </button>
           <button type="button" className="fd-btn" onClick={() => { navigator.clipboard?.writeText(window.location.origin + '/#order'); setToast('Menu link copied.'); }}>Copy menu link</button>
         </div>
@@ -1417,8 +1417,8 @@ function Holiday({ pre: raw, setPre, setToast, orders }) {
       </div>
 
       <div className="fd-tiles">
-        {[['#C22A8E', 'Orders', live.length, `${piecesOf(live)} pies`], ['#2E7D4F', 'Sales', cents(sales), 'Counted in Financials'], ['#B7791F', 'To collect', cents(live.filter((o) => !o.paid).reduce((a, o) => a + o.total, 0)), 'Pay at pickup'], ['#1D6E7A', 'Pickups', slots.filter((s) => s.on).length, `${slots.length} on this menu`]].map(([c, a, b, sm]) => (
-          <div className="fd-tile" key={a}><span className="fd-dot" style={{ color: '#4A1F3B' }}><i style={{ background: c }} />{a}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{b}</span><small>{sm}</small></div>
+        {[['#B30E14', 'Orders', live.length, `${piecesOf(live)} pies`], ['#2E7D4F', 'Sales', cents(sales), 'Counted in Financials'], ['#B7791F', 'To collect', cents(live.filter((o) => !o.paid).reduce((a, o) => a + o.total, 0)), 'Pay at pickup'], ['#1D6E7A', 'Pickups', slots.filter((s) => s.on).length, `${slots.length} on this menu`]].map(([c, a, b, sm]) => (
+          <div className="fd-tile" key={a}><span className="fd-dot" style={{ color: '#3B1A16' }}><i style={{ background: c }} />{a}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}>{b}</span><small>{sm}</small></div>
         ))}
       </div>
 
@@ -1435,11 +1435,11 @@ function Holiday({ pre: raw, setPre, setToast, orders }) {
                   <td><b>{it.n}</b>{it.guess && <span className="fd-new" style={{ marginLeft: 8 }}>check</span>}</td>
                   <td>{it.sizes.map((s) => (
                     <label key={s.l} className="fd-price" style={{ display: 'inline-flex', marginRight: 8, minHeight: 36, fontSize: 18 }}><span className="sr-only">{it.n} {s.l} price</span>
-                      {s.l !== 'Each' && <small style={{ fontFamily: 'Hanken Grotesk', fontSize: 12, color: '#8A446E' }}>{s.l}&nbsp;</small>}$<input inputMode="decimal" style={{ width: 48 }} defaultValue={s.p} onBlur={(e) => setPrice(it.id, s.l, e.target.value)} />
+                      {s.l !== 'Each' && <small style={{ fontFamily: 'Lato', fontSize: 12, color: '#804E44' }}>{s.l}&nbsp;</small>}$<input inputMode="decimal" style={{ width: 48 }} defaultValue={s.p} onBlur={(e) => setPrice(it.id, s.l, e.target.value)} />
                     </label>))}</td>
                   <td className="r"><input className="fd-in" style={{ width: 64, textAlign: 'right' }} inputMode="numeric" aria-label={`${it.n} limit`} defaultValue={it.cap} onBlur={(e) => setItem(it.id, { cap: Number(e.target.value) || 0 })} /></td>
-                  <td className="r" style={{ color: it.sold >= it.cap ? '#C22A8E' : undefined, fontWeight: it.sold >= it.cap ? 700 : 400 }}>{it.sold}{it.sold >= it.cap ? ' sold out' : ''}</td>
-                  <td><button type="button" role="switch" aria-checked={it.on} aria-label={`${it.n} on the site`} className="fd-switch" onClick={() => setItem(it.id, { on: !it.on })}><span className="track" style={{ background: it.on ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: it.on ? 19 : 3 }} /></span></button></td>
+                  <td className="r" style={{ color: it.sold >= it.cap ? '#B30E14' : undefined, fontWeight: it.sold >= it.cap ? 700 : 400 }}>{it.sold}{it.sold >= it.cap ? ' sold out' : ''}</td>
+                  <td><button type="button" role="switch" aria-checked={it.on} aria-label={`${it.n} on the site`} className="fd-switch" onClick={() => setItem(it.id, { on: !it.on })}><span className="track" style={{ background: it.on ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: it.on ? 19 : 3 }} /></span></button></td>
                 </tr>
               ))}
             </tbody>
@@ -1467,7 +1467,7 @@ function Holiday({ pre: raw, setPre, setToast, orders }) {
                 return (
                   <tr key={s.id}>
                     <td><b>{dayLabel(s.m, s.d, true)}</b></td><td>{LOCATIONS[s.loc].long}</td><td>{slotWindow(s)}</td><td className="r">{n}</td>
-                    <td><button type="button" role="switch" aria-checked={s.on} aria-label={`${slotLabel(s)} open`} className="fd-switch" onClick={() => setSlot(s.id, { on: !s.on })}><span className="track" style={{ background: s.on ? '#2E7D4F' : '#D9B8CD' }}><span className="knob" style={{ left: s.on ? 19 : 3 }} /></span></button></td>
+                    <td><button type="button" role="switch" aria-checked={s.on} aria-label={`${slotLabel(s)} open`} className="fd-switch" onClick={() => setSlot(s.id, { on: !s.on })}><span className="track" style={{ background: s.on ? '#2E7D4F' : '#D6CBBB' }}><span className="knob" style={{ left: s.on ? 19 : 3 }} /></span></button></td>
                   </tr>
                 );
               })}
@@ -1520,7 +1520,7 @@ function NewOrder({ close: onClose, add, pre }) {
           <label>Came in by<select className="fd-in" value={f.via} onChange={set('via')}>{VIA.filter((v) => v !== 'Site').map((v) => <option key={v}>{v}</option>)}</select></label>
           <label className="span2">Pickup *<select className="fd-in" value={f.slot} onChange={(e) => { setF({ ...f, slot: e.target.value }); setQty({}); }}>{slots.map((x) => <option key={x.id} value={x.id}>{slotLabel(x, true)}</option>)}</select></label>
           <div className="span2">
-            <b style={{ fontSize: 13.5, color: '#7A3C63' }}>Pies *</b>
+            <b style={{ fontSize: 13.5, color: '#71453C' }}>Pies *</b>
             {avail.map((it) => it.sizes.map((z) => {
               const k = it.id + z.l;
               return (

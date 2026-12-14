@@ -12,7 +12,7 @@ A website and owner dashboard concept for [Sweet Revenge Honolulu](https://www.s
 
 ## Images and styles
 - `public/images/gen/` holds the images made with Vercel AI Gateway (openai/gpt-image-2): hero, proof photo, three line illustrations, four best sellers, two magic photos and the pie box. They are AI images, not photos of Kathy's pies; swap in real photos when the shoot is done (same file names).
-- `src/ct.css` styles the homepage. `src/site.css` is generated from `src/styles.css` by `python3 scripts/site-css.py` (it turns the dashboard's pink palette red and cream for the order panels). Re-run it after editing `styles.css`.
+- `src/ct.css` styles the homepage. `src/site.css` is generated from `src/styles.css` by `python3 scripts/site-css.py` (it turns the dashboard's pink palette red and cream for the order panels). Re-run it after editing `styles.css`. The dashboard uses the same `site.css`, plus `src/studio-theme.css` for its red header band, so it matches the website.
 - Fonts are self-hosted from npm: Bodoni Moda and Lato.
 
 ## Placeholders to replace

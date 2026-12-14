@@ -6,7 +6,8 @@ import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/700.css';
-import './styles.css';
+import './site.css';
+import './studio-theme.css';
 import './motion.js';
 
 startSync('studio').finally(() => createRoot(document.getElementById('root')).render(<Dashboard />));

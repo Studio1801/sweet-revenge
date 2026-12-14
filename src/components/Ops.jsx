@@ -7,8 +7,8 @@ import { LOCATIONS, dayLabel } from '../menu.js';
 /* ======================================================================
    INBOX: email, texts and Facebook in one place, per order
    ====================================================================== */
-const PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#FBE1EF"/><circle cx="60" cy="62" r="30" fill="#F2BFDF"/><circle cx="60" cy="62" r="30" fill="none" stroke="#C22A8E" stroke-width="4"/><path d="M40 60q10-12 20 0t20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>');
-const CH = { email: ['Email', '#9E1F74'], text: ['Text', '#2E7D4F'], ig: ['Facebook', '#B7791F'], chat: ['Website chat', '#1D6E7A'] };
+const PH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#F4E9D8"/><circle cx="60" cy="62" r="30" fill="#E9DCC8"/><circle cx="60" cy="62" r="30" fill="none" stroke="#B30E14" stroke-width="4"/><path d="M40 60q10-12 20 0t20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>');
+const CH = { email: ['Email', '#8E0B10'], text: ['Text', '#2E7D4F'], ig: ['Facebook', '#B7791F'], chat: ['Website chat', '#1D6E7A'] };
 const QUICK = ['Yes, I can do that!', 'Confirmed, see you at the pickup.', 'What time will you come by?', 'Your pies are ready for pickup.', 'Mahalo!'];
 
 export function Inbox({ orders, update: updOrder, setOpen, setComposeFor, setToast, chats = [], setChats, setShowNew }) {
@@ -124,8 +124,8 @@ export function BakePlan({ orders, setOpen }) {
         </div>
       </div>
       <div className="fd-tiles">
-        {[['#C22A8E', 'Orders', list.length, `${unconfirmed.length} still to confirm`], ['#4F1439', 'Pies to bake', pies, `${kinds} different pies`], ['#B7791F', 'Pickups', slots.length, 'Days and places'], ['#2E7D4F', 'Boxed already', list.filter((o) => o.status === 'ready').length, 'Marked ready']].map(([c, t, v, s]) => (
-          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#4A1F3B' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}><Num v={v} /></span><small>{s}</small></div>
+        {[['#B30E14', 'Orders', list.length, `${unconfirmed.length} still to confirm`], ['#471215', 'Pies to bake', pies, `${kinds} different pies`], ['#B7791F', 'Pickups', slots.length, 'Days and places'], ['#2E7D4F', 'Boxed already', list.filter((o) => o.status === 'ready').length, 'Marked ready']].map(([c, t, v, s]) => (
+          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#3B1A16' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}><Num v={v} /></span><small>{s}</small></div>
         ))}
       </div>
       <div className="fd-split" style={{ marginTop: 16, alignItems: 'start' }}>
@@ -237,7 +237,7 @@ function PayModal({ amount, title, onDone, onClose }) {
     <div className={'fd-overlay center' + (out ? ' out' : '')} onClick={close}>
       <div className="fd-modal" role="dialog" aria-modal="true" aria-label="Take payment" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="fd-round sm" aria-label="Close" style={{ float: 'right' }} onClick={close}>×</button>
-        <p style={{ margin: 0, fontSize: 13.5, fontWeight: 700, color: '#C22A8E' }}>{title}</p>
+        <p style={{ margin: 0, fontSize: 13.5, fontWeight: 700, color: '#B30E14' }}>{title}</p>
         <p className="fd-serif" style={{ margin: '4px 0 14px', fontSize: 48, lineHeight: 1 }}>{cents(amount)}</p>
         {st === 'pick' && (
           <div className="fd-paygrid">
@@ -373,10 +373,10 @@ export function Pickups({ orders, update, setOpen, setToast }) {
         const ls = confirmed.filter((o) => o.m === m && o.d === d);
         return (
           <section key={k} style={{ marginTop: 22 }}>
-            <h2 className="fd-serif" style={{ margin: '0 0 10px', fontSize: 26 }}>{m === TODAY.m && d === TODAY.d ? 'Today' : dayLabel(m, d, true)} <span style={{ fontFamily: "'Hanken Grotesk', sans-serif", fontSize: 14, color: '#8A446E' }}>{ls.length} handover{ls.length === 1 ? '' : 's'}</span></h2>
+            <h2 className="fd-serif" style={{ margin: '0 0 10px', fontSize: 26 }}>{m === TODAY.m && d === TODAY.d ? 'Today' : dayLabel(m, d, true)} <span style={{ fontFamily: "'Lato', sans-serif", fontSize: 14, color: '#804E44' }}>{ls.length} handover{ls.length === 1 ? '' : 's'}</span></h2>
             {groupSlots(ls).map((s) => (
               <div key={s.key} style={{ marginBottom: 14 }}>
-                <p className="fd-note" style={{ margin: '0 0 6px', fontWeight: 700, color: '#7A3C63' }}>{LOCATIONS[s.loc].long}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
+                <p className="fd-note" style={{ margin: '0 0 6px', fontWeight: 700, color: '#71453C' }}>{LOCATIONS[s.loc].long}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
                 <div className="fd-plist">
                   {s.orders.map((o) => {
                     const b = bal(o), dn = o.status === 'done';
@@ -418,7 +418,7 @@ export function Catalog({ catalog, setCatalog, setToast }) {
                 <td><span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>{c.img ? <img src={PH} alt="" style={{ width: 38, height: 38, borderRadius: 9, objectFit: 'cover' }} /> : <span className="fd-av" style={{ borderRadius: 9, width: 38, height: 38 }}>{initials(c.n)}</span>}<input className="fd-qlabel" style={{ margin: 0 }} value={c.n} aria-label="Item name" onChange={(e) => set(c.id, { n: e.target.value })} /></span></td>
                 <td>{c.cat}</td>
                 <td className="r"><label className="fd-mini">$<input value={c.p} aria-label={`Price of ${c.n}`} onChange={(e) => set(c.id, { p: Number(e.target.value.replace(/[^\d.]/g, '')) || 0 })} /></label></td>
-                <td><span className="fd-pm" style={{ alignItems: 'center' }}><button type="button" aria-label="Less stock" onClick={() => set(c.id, { stock: Math.max(0, c.stock - 1) })}>−</button><b style={{ minWidth: 30, textAlign: 'center', fontSize: 14, color: c.stock <= 0 ? '#C22A8E' : c.stock <= 3 ? '#B7791F' : undefined }}>{c.stock}</b><button type="button" aria-label="More stock" onClick={() => set(c.id, { stock: c.stock + 1 })}>+</button></span></td>
+                <td><span className="fd-pm" style={{ alignItems: 'center' }}><button type="button" aria-label="Less stock" onClick={() => set(c.id, { stock: Math.max(0, c.stock - 1) })}>−</button><b style={{ minWidth: 30, textAlign: 'center', fontSize: 14, color: c.stock <= 0 ? '#B30E14' : c.stock <= 3 ? '#B7791F' : undefined }}>{c.stock}</b><button type="button" aria-label="More stock" onClick={() => set(c.id, { stock: c.stock + 1 })}>+</button></span></td>
                 <td><Switch on={c.pos} label={`${c.n} on the register`} onClick={() => set(c.id, { pos: !c.pos })} /></td>
               </tr>
             ))}
@@ -467,8 +467,8 @@ export function Payments({ orders, update, sales, setOpen, setToast }) {
         <div className="fd-stripe"><i />Card payments <small>Demo only. Real card processing is set up during launch.</small></div>
       </div>
       <div className="fd-tiles">
-        {[['#2E7D4F', 'Collected in December', collected, `${dec.length} payments, ${cents(fees)} in card fees`], ['#4F1439', 'Paid, waiting for pickup', prepaid.reduce((a, o) => a + o.total, 0), `${prepaid.length} orders`], ['#B7791F', 'To collect at pickup', toCollect.reduce((a, o) => a + o.total, 0), `${toCollect.length} orders`], ['#1D6E7A', 'Sample payout', Math.round(collected * 0.18), 'Shown for the demo']].map(([c, t, v, s]) => (
-          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#4A1F3B' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}><Num v={v} f={money} /></span><small>{s}</small></div>
+        {[['#2E7D4F', 'Collected in December', collected, `${dec.length} payments, ${cents(fees)} in card fees`], ['#471215', 'Paid, waiting for pickup', prepaid.reduce((a, o) => a + o.total, 0), `${prepaid.length} orders`], ['#B7791F', 'To collect at pickup', toCollect.reduce((a, o) => a + o.total, 0), `${toCollect.length} orders`], ['#1D6E7A', 'Sample payout', Math.round(collected * 0.18), 'Shown for the demo']].map(([c, t, v, s]) => (
+          <div className="fd-tile" key={t}><span className="fd-dot" style={{ color: '#3B1A16' }}><i style={{ background: c }} />{t}</span><span className="fd-serif" style={{ fontSize: 32, lineHeight: 1.2 }}><Num v={v} f={money} /></span><small>{s}</small></div>
         ))}
       </div>
       <div className="fd-split" style={{ marginTop: 16, alignItems: 'start' }}>
@@ -517,7 +517,7 @@ export function Payments({ orders, update, sales, setOpen, setToast }) {
             {shown.slice(0, 40).map((t) => (
               <tr key={t.id} style={{ cursor: t.oid ? 'pointer' : 'default' }} onClick={() => t.oid && setOpen(t.oid)}>
                 <td>{MONTHS[t.m - 1]} {t.d}</td><td><b>{t.who}</b></td><td>{t.kind}</td><td>{t.how}</td><td className="r">{cents(Math.round(t.amt * 100) / 100)}</td>
-                <td>{t.ref ? <span className="fd-dot" style={{ color: '#9E1F74' }}><i style={{ background: '#9E1F74' }} />Refunded</span> : <span className="fd-dot" style={{ color: '#2E7D4F' }}><i style={{ background: '#2E7D4F' }} />Paid</span>}</td>
+                <td>{t.ref ? <span className="fd-dot" style={{ color: '#8E0B10' }}><i style={{ background: '#8E0B10' }} />Refunded</span> : <span className="fd-dot" style={{ color: '#2E7D4F' }}><i style={{ background: '#2E7D4F' }} />Paid</span>}</td>
                 <td onClick={(e) => e.stopPropagation()}>{t.oid && !t.ref && <button type="button" className="fd-linkbtn" onClick={() => setRefund(t)}>Refund</button>}</td>
               </tr>
             ))}
@@ -557,13 +557,13 @@ function RefundModal({ t, onClose, onDone }) {
    MARKETING: reviews, campaigns, Google
    ====================================================================== */
 
-const RV_TONES = [['#FBE1EF', '#9E1F74'], ['#E9E1F7', '#5B3E96'], ['#FCEBD6', '#8A4A16'], ['#DDEFE4', '#2F6A45'], ['#E1ECF7', '#2E5A86']];
+const RV_TONES = [['#F4E9D8', '#8E0B10'], ['#E9E1F7', '#5B3E96'], ['#FCEBD6', '#8A4A16'], ['#DDEFE4', '#2F6A45'], ['#E1ECF7', '#2E5A86']];
 const RV_MONTHS = [['Jul', 2], ['Aug', 3], ['Sep', 4], ['Oct', 3], ['Nov', 5], ['Dec', 9]];
 function Stars({ n, size = 15 }) {
   return (
     <span className="rv-stars" aria-label={`${n} out of 5 stars`}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.5l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z" fill={i < n ? '#E3A72F' : '#EAD9E4'} /></svg>
+        <svg key={i} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.5l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z" fill={i < n ? '#E3A72F' : '#E8E3DB'} /></svg>
       ))}
     </span>
   );
@@ -619,8 +619,8 @@ export function Reviews({ auto, setAuto, setToast }) {
           <h2 className="fd-serif fd-h2">Asking for reviews</h2>
           <div className="rv-ring">
             <svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true">
-              <circle cx="59" cy="59" r={R} fill="none" stroke="#F6E3EF" strokeWidth="11" />
-              <circle cx="59" cy="59" r={R} fill="none" stroke="#C22A8E" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} transform="rotate(-90 59 59)" />
+              <circle cx="59" cy="59" r={R} fill="none" stroke="#F4EEE5" strokeWidth="11" />
+              <circle cx="59" cy="59" r={R} fill="none" stroke="#B30E14" strokeWidth="11" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} transform="rotate(-90 59 59)" />
             </svg>
             <div className="rv-ringtxt"><b>{pct}%</b><span>left a review</span></div>
             <ul className="rv-funnel">
@@ -682,7 +682,7 @@ export function Reviews({ auto, setAuto, setToast }) {
               <footer className="rv-foot">
                 <label className="rv-show"><Switch on={rv.on} label={`Show ${rv.name} on the website`} onClick={() => toggleShow(rv)} /><span>{rv.on ? 'On your website' : 'Hidden from website'}</span></label>
                 <button type="button" className={'rv-pin' + (rv.pin ? ' on' : '')} aria-pressed={rv.pin} title={rv.pin ? 'Leads the review wall' : 'Put this first on the website'} onClick={() => !rv.pin && pin(rv)}>
-                  <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.5l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z" fill={rv.pin ? '#C22A8E' : 'none'} stroke="#C22A8E" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+                  <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.5l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z" fill={rv.pin ? '#B30E14' : 'none'} stroke="#B30E14" strokeWidth="1.6" strokeLinejoin="round" /></svg>
                   {rv.pin ? 'Shown first' : 'Show first'}
                 </button>
               </footer>
@@ -849,7 +849,7 @@ const G_STATS = [['Profile views', 2940, 12, [38, 42, 40, 47, 51, 49, 58]], ['We
 function Spark({ pts, up }) {
   const mx = Math.max(...pts), mn = Math.min(...pts), w = 84, h = 28;
   const d = pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1)) * w} ${h - 3 - ((v - mn) / (mx - mn || 1)) * (h - 6)}`).join(' ');
-  return <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path d={d} fill="none" stroke={up ? '#F2C766' : '#F3C9E3'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  return <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path d={d} fill="none" stroke={up ? '#F2C766' : '#EDE1CF'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 export function Google({ setToast }) {
@@ -878,7 +878,7 @@ export function Google({ setToast }) {
 
       <div className="gg-row">
         <section className="gg-maps" aria-label="How you look on Google Maps">
-          <p className="rv-kick" style={{ color: '#C22A8E' }}>How you look on Google Maps</p>
+          <p className="rv-kick" style={{ color: '#B30E14' }}>How you look on Google Maps</p>
           <div className="gg-card">
             <div className="gg-photos"><img src={PH} alt="" /><img src={PH} alt="" /><img src={PH} alt="" /></div>
             <div className="gg-info">

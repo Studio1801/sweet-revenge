@@ -1,0 +1,38 @@
+/* Dashboard look, matched to the public site (src/ct.css): red band header,
+   cream page, Fraunces display type and Lato text. Loaded after site.css.
+   Only colours and type live here; layout and behaviour are unchanged. */
+
+:root{--st-red:#B30E14;--st-red-d:#8E0B10;--st-cream:#FFFBF1;--st-on-red:#FFF3E3;--st-ink:#3B1A16}
+body{background:var(--st-cream)}
+.fd{background:var(--st-cream);color:var(--st-ink);-webkit-font-smoothing:antialiased}
+
+/* Display type: the site's Fraunces, a little tighter so dates and names fit as before */
+.fd-serif,.fd-h1,.fd-kcol h2,.fd-count,.fd-rank,.fd-item em,.fd-cal-c .num,.fd-price{font-weight:420;letter-spacing:-.012em}
+.fd-h1{font-weight:400;letter-spacing:-.02em;color:var(--st-ink)}
+
+/* Header band: red like the site's header and hero */
+.fd-band{background:var(--st-red);color:var(--st-on-red)}
+.fd-word{font-family:'Fraunces Variable',Georgia,serif;font-weight:560;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--st-on-red)}
+.fd-slice{filter:drop-shadow(0 3px 8px rgba(60,6,8,.35))}
+.fd-studiotag{color:var(--st-on-red);border-color:rgba(255,243,227,.55);background:transparent}
+.fd-band .fd-status{color:rgba(255,243,227,.82)}
+.fd-band .fd-dot{color:rgba(255,243,227,.5)}
+.fd-band .fd-status i{background:rgba(255,243,227,.45)}
+.fd-band .fd-status i.on{background:#7FD69A;box-shadow:0 0 0 2.5px rgba(127,214,154,.25)}
+
+.fd-band .fd-searchbtn,.fd-band .fd-iconbtn{background:transparent;color:var(--st-on-red);box-shadow:inset 0 0 0 1px rgba(255,243,227,.6)}
+.fd-band .fd-searchbtn:hover,.fd-band .fd-iconbtn:hover,.fd-band .fd-iconbtn[aria-current=page],.fd-band .fd-iconbtn[aria-expanded=true]{background:var(--st-on-red);color:var(--st-red);box-shadow:none}
+.fd-band .fd-searchbtn kbd{background:rgba(255,243,227,.14);border-color:rgba(255,243,227,.4);color:var(--st-on-red)}
+.fd-band .fd-searchbtn:hover kbd{background:#fff;border-color:#ECE0CE;color:var(--st-red)}
+.fd-band .fd-bdot{background:var(--st-on-red);color:var(--st-red);box-shadow:0 0 0 2px var(--st-red)}
+.fd-band .fd-switch{color:var(--st-on-red)}
+.fd-band .fd-link{color:var(--st-on-red)}
+.fd-band .fd-link:hover{color:#fff}
+
+.fd-band .fd-tab{color:rgba(255,243,227,.72);letter-spacing:.01em}
+.fd-band .fd-tab:hover,.fd-band .fd-tab[aria-current=page]{color:var(--st-on-red)}
+.fd-band .fd-ind{background:var(--st-on-red)}
+.fd-band .fd-badge{background:var(--st-on-red);color:var(--st-red)}
+
+/* Focus rings stay visible on the red band */
+.fd-band :focus-visible{outline:2px solid var(--st-on-red);outline-offset:2px}

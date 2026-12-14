@@ -54,7 +54,7 @@ export function Website({ setToast }) {
               <>
                 <p className="fd-note">Four pies under Best sellers. Tapping one opens it on the menu.</p>
                 {best.map(([n, d], i) => (
-                  <div key={i} style={{ display: 'flex', gap: 12, padding: '12px 0', borderTop: i ? '1px solid #F6DDEC' : 0 }}>
+                  <div key={i} style={{ display: 'flex', gap: 12, padding: '12px 0', borderTop: i ? '1px solid #F3EBE0' : 0 }}>
                     <img src={IMG + BEST_IMG[i] + '.jpg'} alt="" style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover', flex: 'none' }} />
                     <div style={{ flex: 1 }}>
                       <input className="fd-in" style={{ fontWeight: 600 }} value={n} onChange={(e) => set({ best: best.map((b, j) => (j === i ? [e.target.value, b[1]] : b)) })} />
@@ -74,7 +74,7 @@ export function Website({ setToast }) {
               <>
                 <p className="fd-note">Shown under Menu, in the Good to know tab.</p>
                 {s.faq.map(([q, a], i) => (
-                  <div key={i} style={{ padding: '12px 0', borderTop: i ? '1px solid #F6DDEC' : 0 }}>
+                  <div key={i} style={{ padding: '12px 0', borderTop: i ? '1px solid #F3EBE0' : 0 }}>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <input className="fd-in" style={{ fontWeight: 600 }} value={q} onChange={(e) => set({ faq: s.faq.map((f, j) => (j === i ? [e.target.value, f[1]] : f)) })} />
                       <button type="button" className="fd-round sm" aria-label="Remove question" onClick={() => set({ faq: s.faq.filter((_, j) => j !== i) })}>×</button>
@@ -93,7 +93,7 @@ export function Website({ setToast }) {
 
         <div style={{ position: 'sticky', top: 16 }}>
           <div className="fd-prev-bar" style={{ marginBottom: 10, padding: 0 }}>
-            <span style={{ fontSize: 13.5, color: '#8A446E' }}>Preview{changes ? ', not published yet' : ''}</span>
+            <span style={{ fontSize: 13.5, color: '#804E44' }}>Preview{changes ? ', not published yet' : ''}</span>
             <div className="fd-seg" style={{ flex: 'none' }}>{[['desktop', 'Computer'], ['tablet', 'Tablet'], ['phone', 'Phone']].map(([k, l]) => <button key={k} type="button" aria-pressed={device === k} onClick={() => setDevice(k)}>{l}</button>)}</div>
           </div>
           <div className={'fd-site ' + device}>
