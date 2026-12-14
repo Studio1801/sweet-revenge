@@ -280,7 +280,6 @@ body{background:var(--st-cream)}
    The homepage preview in Website keeps the site's own fonts.
    ===================================================================== */
 .fd *:not(.fd-site-in):not(.fd-site-in *){font-family:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif!important;font-style:normal}
-.fd-site-in i,.fd-site-in em{font-style:italic}
 .fd-word{font-weight:700!important;font-size:19px!important;letter-spacing:.06em!important}
 .fd-h1{font-weight:700!important;font-size:clamp(26px,2.4vw,30px)!important;letter-spacing:-.012em!important;line-height:1.15!important}
 .fd-serif,.fd-h2,.fd-kcol h2,.fd-dayh,.fd-ed-title{font-weight:700!important;letter-spacing:-.005em!important}
