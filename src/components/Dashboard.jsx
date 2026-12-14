@@ -65,8 +65,6 @@ const NAV = [
   ['counter', 'Counter', [['register', 'Register'], ['pickups', 'Pickups'], ['catalog', 'Catalog']]],
   ['payments', 'Payments'],
   ['customers', 'Customers'],
-  ['marketing', 'Marketing', [['reviews', 'Reviews'], ['campaigns', 'Campaigns'], ['seo', 'Google and search']]],
-  ['money', 'Financials'],
   ['holiday', 'Menus'],
   ['online', 'Website', [['site', 'Homepage'], ['gallery', 'Pie photos']]]
 ];
@@ -1477,7 +1475,7 @@ function Holiday({ pre: raw, setPre, setToast, orders }) {
         </div>
         <div className="fd-form2">
           <label>Day<input className="fd-in" type="date" value={ns.date} onChange={(e) => setNs({ ...ns, date: e.target.value })} /></label>
-          <label>Where<select className="fd-in" value={ns.loc} onChange={(e) => setNs({ ...ns, loc: e.target.value })}>{Object.values(LOCATIONS).map((l) => <option key={l.id} value={l.id}>{l.long}</option>)}</select></label>
+          <label>Where<select className="fd-in" value={ns.loc} onChange={(e) => setNs({ ...ns, loc: e.target.value })}>{Object.values(LOCATIONS).filter((l) => !l.old).map((l) => <option key={l.id} value={l.id}>{l.long}</option>)}</select></label>
           <label>From<input className="fd-in" value={ns.from} onChange={(e) => setNs({ ...ns, from: e.target.value })} placeholder="10am" /></label>
           <label>To<input className="fd-in" value={ns.to} onChange={(e) => setNs({ ...ns, to: e.target.value })} placeholder="1pm" /></label>
           <div className="span2"><button type="button" className="fd-btn" onClick={addSlot}>Add pickup</button></div>

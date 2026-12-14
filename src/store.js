@@ -8,7 +8,7 @@ export const KEYS = {
   site: 'sr-site', // homepage content published from the Website tab
   menu: 'sr-menu', // paused flavors and fillings, taking orders on or off
   catalog: 'sr-catalog', // shop items, shared by the register and the online shop
-  holiday: 'sr-holiday', // holiday menu, shared with the site
+  holiday: 'sr-holiday-v2', // holiday and weekly menus and pickup slots, shared with the site (v2: real weekly stops and menu)
   chatOut: 'sr-chat-out', // replies from the Inbox to website chat visitors
   chatIn: 'sr-chat-in', // this visitor's replies, as the site receives them
   studio: 'sr-studio-v4', // the order book: orders, messages, sales, settings

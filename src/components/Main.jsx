@@ -205,8 +205,8 @@ export default function Main() {
               <p>For regular weeks. Build your pie box, choose where to collect it, and Kathy confirms by text. You pay at pickup.</p>
             </div>
             <ul className="ct-notes">
-              <li><b>Kitchen pickup</b><span>10am to 2pm at {site.address.split(',')[0]}</span></li>
-              <li><b>Delivery</b><span>Honolulu only, 5 pie minimum, curbside</span></li>
+              <li><b>Kitchen pickup</b><span>Tue to Sat, 10am to 2pm at {site.address.split(',')[0]}</span></li>
+              <li><b>Delivery</b><span>Fridays, Honolulu only, 5 pie minimum, curbside</span></li>
               <li><b>Same-day orders</b><span>Call or text {site.phone} after you send</span></li>
             </ul>
             <WeeklyOrder pre={pre} phone={site.phone} />

@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { push } from '../store.js';
-import { LOCATIONS, slotWindow, dayLabel, money } from '../menu.js';
+import { LOCATIONS, slotWindow, dayLabel, money, dateFor } from '../menu.js';
 import { PieImg, slotsFor } from './SiteExtras.jsx';
 
 /* Weekly order: pick pies, pick a pickup, add details. The pie box on the side
@@ -137,16 +137,16 @@ export default function WeeklyOrder({ pre, phone }) {
             </div>
           </div>
           {how === 'deliver' && !canDeliver ? (
-            <div className="wo-note warn">Delivery starts at {MIN_DELIVERY} pies, Honolulu only. Add {MIN_DELIVERY - count} more {MIN_DELIVERY - count === 1 ? 'pie' : 'pies'} to unlock it.<span className="wo-meter"><i style={{ width: `${(count / MIN_DELIVERY) * 100}%` }} /></span></div>
+            <div className="wo-note warn">Friday delivery starts at {MIN_DELIVERY} pies, Honolulu only. Add {MIN_DELIVERY - count} more {MIN_DELIVERY - count === 1 ? 'pie' : 'pies'} to unlock it.<span className="wo-meter"><i style={{ width: `${(count / MIN_DELIVERY) * 100}%` }} /></span></div>
           ) : null}
           {delivering ? (
             <div className="wo-deliver">
               <label className="wo-field wide"><span>Delivery address</span><input value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} placeholder="Street, unit, Honolulu" autoComplete="street-address" /></label>
-              <p className="wo-note">Delivery is curbside. We call when we are nearby, and the driver does not carry change. Pick the day below and Kathy confirms the time.</p>
+              <p className="wo-note">Delivery is on Fridays and curbside. We call when we are nearby, someone meets us at the curb, and the driver does not carry change. We try to match a requested time but can't guarantee it.</p>
             </div>
           ) : null}
           <div className="wo-slots" role="radiogroup" aria-label="Pickup">
-            {(delivering ? slots.filter((s, i) => slots.findIndex((x) => x.m === s.m && x.d === s.d) === i) : slots).map((s) => {
+            {(delivering ? slots.filter((s, i) => dateFor(s.m, s.d).getDay() === 5 && slots.findIndex((x) => x.m === s.m && x.d === s.d) === i) : slots).map((s) => {
               const L = LOCATIONS[s.loc];
               return (
                 <button key={s.id} type="button" role="radio" aria-checked={f.slot === s.id} className="wo-slot" onClick={() => setF({ ...f, slot: s.id })}>

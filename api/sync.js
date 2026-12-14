@@ -6,9 +6,9 @@
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 
 const FILE = 'sweetrevenge/state.json';
-const KEYS = ['sr-site', 'sr-menu', 'sr-catalog', 'sr-holiday', 'sr-chat-out', 'sr-studio-v4', 'sr-rewards'];
+const KEYS = ['sr-site', 'sr-menu', 'sr-catalog', 'sr-holiday-v2', 'sr-chat-out', 'sr-studio-v4', 'sr-rewards'];
 const TYPES = ['request', 'shop', 'holiday', 'chat'];
-const PUBLIC = ['sr-site', 'sr-menu', 'sr-catalog', 'sr-holiday'];
+const PUBLIC = ['sr-site', 'sr-menu', 'sr-catalog', 'sr-holiday-v2'];
 // The public site gets only what the homepage shows plus its own chat replies.
 function view(doc, q) {
   if (q.scope !== 'site') return doc;
