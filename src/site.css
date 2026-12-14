@@ -1458,7 +1458,7 @@ details[open] summary~*{animation:none}
 .wp h2,.wp h3{font-family:'Fraunces Variable','Fraunces Variable',serif;font-weight:420;color:#B30E14;margin:0;line-height:1.05}
 .wp h3 em,.wp h2 em{font-style:italic;font-weight:700}
 .wp img{display:block;object-fit:cover}
-.wp-hero{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;aspect-ratio:100/52;min-height:300px;background:#B30E14;color:#FFF3E3;text-align:center;padding:12px 16px}
+.wp-hero{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;aspect-ratio:100/52;min-height:300px;min-width:0;width:100%;box-sizing:border-box;background:#B30E14;color:#FFF3E3;text-align:center;padding:12px 16px}
 .wp-hero-img{position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:max(100%,560px);top:calc(56% - max(28.65cqw,160px))}
 .wp-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px}
 .wp-nav span{display:flex;gap:5px}.wp-nav i{font-style:normal;border:1px solid rgba(255,243,227,.7);border-radius:99px;padding:1px 8px;font-size:8.5px}
