@@ -2,7 +2,7 @@
    cream page, Fraunces display type and Lato text. Loaded after site.css.
    Only colours and type live here; layout and behaviour are unchanged. */
 
-:root{--st-red:#B30E14;--st-red-d:#8E0B10;--st-cream:#FFFBF1;--st-on-red:#FFF3E3;--st-ink:#3B1A16}
+:root{--st-red:#B30E14;--st-red-d:#8E0B10;--st-cream:#FAF7F2;--st-on-red:#FFF3E3;--st-ink:#2B1613;--st-muted:#6E5852;--st-line:#E8E0D6;--st-fill:#F5F1EB}
 body{background:var(--st-cream)}
 .fd{background:var(--st-cream);color:var(--st-ink);-webkit-font-smoothing:antialiased}
 
@@ -40,18 +40,14 @@ body{background:var(--st-cream)}
 /* ---- Easier to read ---- */
 
 /* Pickup day headings: weekday as a small label, date large, so nothing wraps */
-.fd-dayh{margin:0;font-size:26px;line-height:1.05;white-space:nowrap}
-.fd-dow{display:block;margin-bottom:5px;font-family:'Lato',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--st-red)}
-.fd-day.today .fd-dow{color:var(--st-red-d)}
+.fd-dayh{margin:0;font-size:24px;line-height:1.05;white-space:nowrap}
+.fd-dow{display:block;margin-bottom:3px;font-family:'Lato',system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;color:var(--st-muted)}
+.fd-day.today .fd-dow{color:var(--st-red)}
 
 /* Order cards: name keeps its line, price never squeezes it */
 .fd-card-top{align-items:baseline}
 .fd-card-top>b{flex:none}
 
-/* Clearer panels against the cream page */
-.fd-day,.fd-step,.fd-panel{background:#F7EFE3}
-.fd-day.today{background:#F1E3CC}
-.fd-card{box-shadow:0 1px 2px rgba(52,16,12,.06),0 0 0 1px rgba(59,26,22,.05)}
 .fd-sub{line-height:1.5}
 
 /* ---- Easier to get around ---- */
@@ -72,17 +68,71 @@ body{background:var(--st-cream)}
 .fd-band .fd-tab:focus:not(:focus-visible){outline:none}
 
 /* ---- Website editor: one scrolling page, pinned section tabs with a gliding highlight ---- */
-.fd-ed-bar{position:sticky;top:0;z-index:6;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:2px;padding:10px 12px;background:#FAF6F1;border-bottom:1.5px solid #F1E8DB;border-radius:20px 20px 0 0;transition:box-shadow .25s}
+.fd-ed-bar{position:sticky;top:0;z-index:6;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:2px;padding:10px 12px;background:#FAF6F1;border-bottom:1px solid var(--st-line);border-radius:12px 12px 0 0;background:var(--st-fill);transition:box-shadow .25s}
 .fd-ed-bar::-webkit-scrollbar{display:none}
-.fd-ed-bar .fd-ed-pill{position:absolute;left:0;top:10px;bottom:10px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(52,16,12,.12),0 0 0 1px rgba(59,26,22,.05);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
+.fd-ed-bar .fd-ed-pill{position:absolute;left:0;top:10px;bottom:10px;border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(52,16,12,.12),0 0 0 1px rgba(59,26,22,.05);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
 .fd-ed-bar button{position:relative;z-index:1;flex:none;white-space:nowrap;background:none!important;box-shadow:none!important;color:#74463D;transition:color .2s}
 .fd-ed-bar button:hover{color:var(--st-ink)}
 .fd-ed-bar button[aria-current]{color:var(--st-ink)}
 .fd-ed-body{padding:4px 20px 22px}
 .fd-ed-sec{scroll-margin-top:76px;padding:6px 0 24px}
-.fd-ed-sec+.fd-ed-sec{border-top:1.5px solid #F3EBE0}
+.fd-ed-sec+.fd-ed-sec{border-top:1px solid var(--st-line)}
 .fd-ed-title{margin:20px 0 2px;font-family:'Fraunces Variable',Georgia,serif;font-weight:440;font-size:23px;letter-spacing:-.012em;color:var(--st-ink)}
 @media (min-width:761px){
   .fd-ed-bar{top:66px!important}
   .fd-ed-sec{scroll-margin-top:142px}
 }
+
+/* ---- Finish: quiet, ordered, made by hand ----
+   White sheets on warm paper, hairline rules, one radius scale (12 / 8),
+   red only for the header and the one action that matters on each screen. */
+.fd{font-variant-numeric:tabular-nums;font-feature-settings:'kern','liga'}
+.fd,.fd-main{background:var(--st-cream)}
+.fd ::selection{background:#F2D3CF;color:var(--st-ink)}
+
+/* Titles: calmer Fraunces, set smaller and tighter */
+.fd-serif,.fd-h1,.fd-dayh{font-variation-settings:'SOFT' 0,'WONK' 0}
+.fd-h1{font-size:clamp(30px,2.8vw,38px);font-weight:400;line-height:1.08;letter-spacing:-.022em}
+.fd-sub{font-size:15px;color:var(--st-muted);max-width:62ch;margin-top:6px}
+.fd-head{padding-bottom:4px}
+
+/* Sheets and cards: white, hairline, no tinted fills */
+.fd-box,.fd-panel,.fd-day,.fd-step{background:#fff;border:1px solid var(--st-line);box-shadow:none}
+.fd-day{border-radius:12px;padding:16px 14px 14px}
+.fd-day.today{border-color:#E2C3BE;box-shadow:inset 0 2px 0 var(--st-red)}
+.fd-step{border-radius:12px}
+.fd-step[aria-pressed=true]{border-color:var(--st-ink)}
+.fd-card{background:var(--st-cream);border:1px solid var(--st-line);border-radius:8px;box-shadow:none}
+.fd-card:hover{border-color:#D8CCBF;background:#fff}
+.fd-cap{padding-bottom:4px;border-bottom:1px solid var(--st-line)}
+
+/* Buttons: squared, firm; secondary sits on white with a hairline */
+.fd-btn{min-height:40px;padding:0 16px;font-size:14.5px;border-radius:8px;background:#fff;color:var(--st-ink);box-shadow:inset 0 0 0 1px var(--st-line)}
+.fd-btn:hover{background:var(--st-fill);color:var(--st-ink)}
+.fd-btn.primary{background:var(--st-red);color:#fff;box-shadow:none}
+.fd-btn.primary:hover{background:var(--st-red-d);color:#fff}
+.fd-btn:active{transform:translateY(1px)}
+
+/* Segmented controls and chips */
+.fd-seg{border-radius:10px;padding:3px;background:var(--st-fill)}
+.fd-seg button{border-radius:7px}
+.fd-seg button[aria-pressed=true]{box-shadow:0 1px 2px rgba(43,22,19,.08),0 0 0 1px var(--st-line)}
+.fd-parts button,.fd-pchips button,.fd-prev-steps button{border-radius:8px}
+
+/* Fields */
+.fd-in,.fd-search{border-radius:8px;border-color:var(--st-line);transition:border-color .15s,box-shadow .15s}
+.fd-in:focus,.fd-search:focus{outline:none;border-color:#B9A79E;box-shadow:0 0 0 3px rgba(179,14,20,.10)}
+
+/* Floating layers keep a single, soft shadow */
+.fd-modal,.fd-pal{border-radius:14px;box-shadow:0 24px 60px rgba(43,22,19,.18),0 0 0 1px rgba(43,22,19,.06)}
+.fd-drawer{box-shadow:-1px 0 0 var(--st-line),-18px 0 48px rgba(43,22,19,.12)}
+.fd-toast{border-radius:10px;background:var(--st-ink)}
+
+/* Header: a deeper, flatter red with a fine edge */
+.fd-band{background:#A90E14;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+@media (min-width:761px){.fd-band{box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 1px 0 rgba(43,22,19,.06)}}
+.fd-band .fd-searchbtn{border-radius:8px}
+.fd-band .fd-tab{font-weight:600}
+
+/* Keyboard focus, everywhere */
+.fd :focus-visible{outline:2px solid var(--st-red);outline-offset:2px;border-radius:8px}
