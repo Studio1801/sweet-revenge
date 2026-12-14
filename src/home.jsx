@@ -1,0 +1,13 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import Main from './components/Main.jsx';
+import { startSync } from './store.js';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import './site.css';
+import './ct.css';
+import './motion.js';
+
+startSync('site').finally(() => createRoot(document.getElementById('root')).render(<Main />));
