@@ -70,3 +70,19 @@ body{background:var(--st-cream)}
 /* Keyboard focus on a tab sits inside the tab, so the scroll strip doesn't clip it */
 .fd-band .fd-tab:focus-visible{outline-offset:-4px;border-radius:10px}
 .fd-band .fd-tab:focus:not(:focus-visible){outline:none}
+
+/* ---- Website editor: one scrolling page, pinned section tabs with a gliding highlight ---- */
+.fd-ed-bar{position:sticky;top:0;z-index:6;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:2px;padding:10px 12px;background:#FAF6F1;border-bottom:1.5px solid #F1E8DB;border-radius:20px 20px 0 0;transition:box-shadow .25s}
+.fd-ed-bar::-webkit-scrollbar{display:none}
+.fd-ed-bar .fd-ed-pill{position:absolute;left:0;top:10px;bottom:10px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(52,16,12,.12),0 0 0 1px rgba(59,26,22,.05);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
+.fd-ed-bar button{position:relative;z-index:1;flex:none;white-space:nowrap;background:none!important;box-shadow:none!important;color:#74463D;transition:color .2s}
+.fd-ed-bar button:hover{color:var(--st-ink)}
+.fd-ed-bar button[aria-current]{color:var(--st-ink)}
+.fd-ed-body{padding:4px 20px 22px}
+.fd-ed-sec{scroll-margin-top:76px;padding:6px 0 24px}
+.fd-ed-sec+.fd-ed-sec{border-top:1.5px solid #F3EBE0}
+.fd-ed-title{margin:20px 0 2px;font-family:'Fraunces Variable',Georgia,serif;font-weight:440;font-size:23px;letter-spacing:-.012em;color:var(--st-ink)}
+@media (min-width:761px){
+  .fd-ed-bar{top:66px!important}
+  .fd-ed-sec{scroll-margin-top:142px}
+}

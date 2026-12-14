@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { KEYS, read, write, SITE_DEFAULT } from '../store.js';
 import { BusyButton, Switch } from './Dashboard.jsx';
 
@@ -11,6 +11,43 @@ const TABS = [['top', 'Top of page'], ['story', 'Our story'], ['best', 'Best sel
 export function Website({ setToast }) {
   const [s, setS] = useState(() => ({ ...SITE_DEFAULT, ...(read(KEYS.site) || {}) }));
   const [sub, setSub] = useState('top');
+  // One scrolling page of sections. The tab row stays pinned; tapping a tab glides to its section,
+  // and the highlight follows whichever section you are reading.
+  const secRefs = useRef({});
+  const barRef = useRef(null);
+  const lock = useRef(0);
+  const [pill, setPill] = useState({ l: 0, w: 0, on: false });
+  const jump = (k) => {
+    const el = secRefs.current[k]; if (!el) return;
+    setSub(k); lock.current = Date.now() + 700;
+    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (Date.now() < lock.current) return;
+        const line = (barRef.current ? barRef.current.getBoundingClientRect().bottom : 0) + 40;
+        let cur = TABS[0][0];
+        TABS.forEach(([k]) => { const el = secRefs.current[k]; if (el && el.getBoundingClientRect().top <= line) cur = k; });
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        setSub(atEnd ? TABS[TABS.length - 1][0] : cur);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  useLayoutEffect(() => {
+    const place = () => {
+      const bar = barRef.current; const b = bar && bar.querySelector(`[data-k="${sub}"]`);
+      if (!b) return;
+      setPill({ l: b.offsetLeft, w: b.offsetWidth, on: true });
+      const want = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: want, behavior: 'smooth' });
+    };
+    place(); window.addEventListener('resize', place); return () => window.removeEventListener('resize', place);
+  }, [sub]);
   const [changes, setChanges] = useState(0);
   const [device, setDevice] = useState(() => (window.innerWidth < 760 ? 'phone' : window.innerWidth < 1100 ? 'tablet' : 'desktop'));
   const set = (patch) => { setS({ ...s, ...patch }); setChanges((c) => c + 1); };
@@ -32,26 +69,22 @@ export function Website({ setToast }) {
       </div>
 
       <div className="fd-split" style={{ marginTop: 24, alignItems: 'start', gridTemplateColumns: 'minmax(300px,1fr) minmax(0,1.35fr)' }}>
-        <section className="fd-box" style={{ padding: 0, overflow: 'hidden' }}>
-          <div className="fd-ed-tabs">
-            {TABS.map(([k, l]) => <button key={k} type="button" aria-pressed={sub === k} onClick={() => setSub(k)}>{l}</button>)}
-          </div>
-          <div style={{ padding: '6px 20px 20px' }}>
-            {sub === 'top' && (
-              <>
+        <section className="fd-box fd-ed" style={{ padding: 0 }}>
+          <nav className="fd-ed-tabs fd-ed-bar" ref={barRef} aria-label="Homepage sections">
+            <span className="fd-ed-pill" aria-hidden="true" style={{ transform: `translateX(${pill.l}px)`, width: pill.w, opacity: pill.on ? 1 : 0 }} />
+            {TABS.map(([k, l]) => <button key={k} data-k={k} type="button" aria-current={sub === k ? 'true' : undefined} onClick={() => jump(k)}>{l}</button>)}
+          </nav>
+          <div className="fd-ed-body">
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['top'] = el; }} aria-labelledby="ed-top"><h2 className="fd-ed-title" id="ed-top">Top of page</h2>
                 <h3 className="fd-ed-h">Line under the name</h3>
                 <textarea className="fd-in" rows={4} value={s.about} onChange={(e) => set({ about: e.target.value })} />
                 <p className="fd-note">Sits under SWEET REVENGE at the top of the page. Two or three short lines read best.</p>
-              </>
-            )}
-            {sub === 'story' && (
-              <>
+            </section>
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['story'] = el; }} aria-labelledby="ed-story"><h2 className="fd-ed-title" id="ed-story">Our story</h2>
                 <p className="fd-note">Shown next to "The proof is in the pie". Edit it so it sounds like Kathy.</p>
                 {[0, 1].map((i) => <textarea key={i} className="fd-in" rows={4} style={{ marginTop: 10 }} value={story[i] || ''} onChange={(e) => { const n = [...story]; n[i] = e.target.value; set({ story: n.filter((x, j) => j < 2 || x) }); }} />)}
-              </>
-            )}
-            {sub === 'best' && (
-              <>
+            </section>
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['best'] = el; }} aria-labelledby="ed-best"><h2 className="fd-ed-title" id="ed-best">Best sellers</h2>
                 <p className="fd-note">Four pies under Best sellers. Tapping one opens it on the menu.</p>
                 {best.map(([n, d], i) => (
                   <div key={i} style={{ display: 'flex', gap: 12, padding: '12px 0', borderTop: i ? '1px solid #F3EBE0' : 0 }}>
@@ -62,16 +95,12 @@ export function Website({ setToast }) {
                     </div>
                   </div>
                 ))}
-              </>
-            )}
-            {sub === 'closing' && (
-              <>
+            </section>
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['closing'] = el; }} aria-labelledby="ed-closing"><h2 className="fd-ed-title" id="ed-closing">Closing</h2>
                 <h3 className="fd-ed-h">Text under "Ready to claim your slice?"</h3>
                 <textarea className="fd-in" rows={4} value={s.closing || ''} onChange={(e) => set({ closing: e.target.value })} />
-              </>
-            )}
-            {sub === 'faq' && (
-              <>
+            </section>
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['faq'] = el; }} aria-labelledby="ed-faq"><h2 className="fd-ed-title" id="ed-faq">FAQ</h2>
                 <p className="fd-note">Shown under Menu, in the Good to know tab.</p>
                 {s.faq.map(([q, a], i) => (
                   <div key={i} style={{ padding: '12px 0', borderTop: i ? '1px solid #F3EBE0' : 0 }}>
@@ -83,11 +112,12 @@ export function Website({ setToast }) {
                   </div>
                 ))}
                 <button type="button" className="fd-btn sm" onClick={() => set({ faq: [...s.faq, ['New question', 'Your answer']] })}>Add a question</button>
-              </>
-            )}
-            {sub === 'shop' && [['address', 'Kitchen address'], ['phone', 'Phone'], ['ig', 'Facebook link text']].map(([k, l]) => (
+            </section>
+            <section className="fd-ed-sec" ref={(el) => { secRefs.current['shop'] = el; }} aria-labelledby="ed-shop"><h2 className="fd-ed-title" id="ed-shop">Shop info</h2>
+            {[['address', 'Kitchen address'], ['phone', 'Phone'], ['ig', 'Facebook link text']].map(([k, l]) => (
               <div key={k}><h3 className="fd-ed-h">{l}</h3><input className="fd-in" value={s[k]} onChange={(e) => set({ [k]: e.target.value })} /></div>
             ))}
+            </section>
           </div>
         </section>
 
