@@ -351,25 +351,29 @@ body{background:var(--ct-cream)}
 .wo-fine{margin:0;font-size:12px;line-height:1.5;opacity:.6;text-align:center}
 .wo-bar{display:none}
 
-/* sent */
-.wo-done{max-width:560px;margin:0 auto;text-align:center;background:#fff;border-radius:32px;padding:44px 32px 36px;box-shadow:0 30px 60px -36px rgba(90,30,20,.5);animation:woIn .5s var(--ct-ez)}
-.wo-done-box{position:relative;width:120px;height:96px;margin:0 auto 18px}
-.wo-done-box .base{position:absolute;left:10px;right:10px;bottom:0;height:62px;border-radius:8px;background:#6E1820}
-.wo-done-box .lid{position:absolute;left:4px;right:4px;top:0;height:30px;border-radius:8px;background:var(--ct-red);animation:woLid .9s .15s var(--ct-ez) both}
-.wo-done-box .bow{position:absolute;left:50%;top:-8px;width:30px;height:18px;margin-left:-15px;border:5px solid #FFF3E3;border-radius:50% 50% 40% 40%;animation:woPop .5s .9s var(--ct-ez) both}
-.wo-kicker{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ct-red)}
-.wo-done h3{margin:6px 0 8px;font-family:var(--ct-disp);font-weight:500;font-size:40px;color:var(--ct-ink)}
-.wo-done>p{margin:0;color:#6E4C44;font-size:15px}
-.wo-done-card{margin:24px 0 20px;text-align:left;background:#FFFBF4;border:1px solid #F0E3D2;border-radius:20px;padding:18px 20px}
-.wo-done-card>div:first-child{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid #F0E3D2}
-.wo-done-card>div:first-child span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ct-red)}
-.wo-done-card>div:first-child b{font-family:var(--ct-disp);font-weight:500;font-size:22px}
-.wo-done-card small{color:#8A6A60}
-.wo-done-card ul{list-style:none;margin:0;padding:10px 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.wo-done-card li,.wo-done-total{display:flex;justify-content:space-between}
-.wo-done-total{border-top:1px solid #F0E3D2;padding-top:10px;font-weight:700}
-.wo-ghost{cursor:pointer;border:1.5px solid var(--ct-ink);background:none;border-radius:99px;padding:11px 22px;font-size:13.5px;font-weight:700;color:var(--ct-ink)}
-.wo-ghost:hover{background:var(--ct-ink);color:#FFF3E3}
+/* sent: a calm receipt, one small moment (the check draws itself) */
+.wo-done{max-width:520px;margin:0 auto;text-align:center;background:#fff;border:1px solid #EDE3D6;border-radius:16px;padding:40px 36px 32px;box-shadow:0 1px 2px rgba(60,20,14,.04),0 18px 40px -28px rgba(60,20,14,.35);scroll-margin-top:110px;animation:woIn .45s var(--ct-ez);outline:none}
+.wo-done-mark{display:block;margin:0 auto 18px}
+.wo-done-mark circle{fill:var(--ct-red)}
+.wo-done-mark path{fill:none;stroke:#FFF3E3;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32;stroke-dashoffset:32;animation:woTick .5s .25s var(--ct-ez) forwards}
+@keyframes woTick{to{stroke-dashoffset:0}}
+.wo-kicker{margin:0;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ct-red)}
+.wo-done h3{margin:4px 0 8px;font-family:var(--ct-disp);font-weight:460;font-size:32px;line-height:1.1;letter-spacing:-.015em;color:var(--ct-ink)}
+.wo-done>p{margin:0 auto;max-width:36ch;color:#6E5852;font-size:15px;line-height:1.5}
+.wo-done-card{margin:28px 0 24px;text-align:left;background:#FAF7F2;border:1px solid #EDE3D6;border-radius:10px;padding:18px 20px;font-variant-numeric:tabular-nums}
+.wo-done-card>div:first-child{display:flex;flex-direction:column;gap:3px;padding-bottom:14px;border-bottom:1px solid #E8DED2}
+.wo-done-card>div:first-child span{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#6E5852}
+.wo-done-card>div:first-child b{font-family:var(--ct-disp);font-weight:460;font-size:21px;letter-spacing:-.01em;color:var(--ct-ink)}
+.wo-done-card small{color:#6E5852;font-size:14px}
+.wo-done-card ul{list-style:none;margin:0;padding:12px 0;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ct-ink)}
+.wo-done-card li b{font-weight:400}
+.wo-done-card li,.wo-done-total{display:flex;justify-content:space-between;gap:16px}
+.wo-done-total{border-top:1px solid #E8DED2;padding-top:12px;font-weight:700;font-size:15.5px;color:var(--ct-ink)}
+.wo-ghost{cursor:pointer;border:1px solid #D9CCBE;background:#fff;border-radius:8px;padding:11px 20px;font-size:14px;font-weight:700;color:var(--ct-ink);transition:background .15s,border-color .15s}
+.wo-ghost:hover{background:#FAF7F2;border-color:#BFAE9F}
+.wo-ghost:focus-visible{outline:2px solid var(--ct-red);outline-offset:2px}
+@media (max-width:560px){.wo-done{padding:32px 20px 24px;border-radius:12px}.wo-done h3{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.wo-done{animation:none}.wo-done-mark path{animation:none;stroke-dashoffset:0}}
 .wo-empty{font-size:15px}
 
 @keyframes woPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}

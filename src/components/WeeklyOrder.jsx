@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { push } from '../store.js';
 import { LOCATIONS, slotWindow, dayLabel, money, dateFor } from '../menu.js';
 import { PieImg, slotsFor } from './SiteExtras.jsx';
@@ -27,6 +27,14 @@ export default function WeeklyOrder({ pre, phone }) {
   const [done, setDone] = useState(null);
   const [pop, setPop] = useState(null);
   const sideRef = useRef(null);
+  const doneRef = useRef(null);
+  // The confirmation is much shorter than the form it replaces: bring it to the top of the view.
+  useEffect(() => {
+    if (!done || !doneRef.current) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    doneRef.current.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    doneRef.current.focus({ preventScroll: true });
+  }, [done]);
 
   const lines = items.filter((i) => q[i.id] > 0).map((i) => ({ it: i, q: q[i.id] }));
   const count = lines.reduce((a, l) => a + l.q, 0);
@@ -73,8 +81,8 @@ export default function WeeklyOrder({ pre, phone }) {
   if (done) {
     const L = LOCATIONS[done.slot.loc];
     return (
-      <div className="wo-done" role="status">
-        <div className="wo-done-box" aria-hidden="true"><span className="lid" /><span className="base" /><span className="bow" /></div>
+      <div className="wo-done" role="status" ref={doneRef} tabIndex={-1}>
+        <svg className="wo-done-mark" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" /><path d="M16 27l7 7 13-15" /></svg>
         <p className="wo-kicker">Order sent</p>
         <h3>Mahalo, {done.name}!</h3>
         <p>Your pies are on Kathy's list. She will text you to confirm.</p>
