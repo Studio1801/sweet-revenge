@@ -93,7 +93,7 @@ export function Website({ setToast }) {
 
         <div style={{ position: 'sticky', top: 16 }}>
           <div className="fd-prev-bar" style={{ marginBottom: 10, padding: 0 }}>
-            <span style={{ fontSize: 13.5, color: '#804E44' }}>Preview{changes ? ', not published yet' : ''}</span>
+            <span style={{ fontSize: 13.5, color: '#6A3A31' }}>Preview{changes ? ', not published yet' : ''}</span>
             <div className="fd-seg" style={{ flex: 'none' }}>{[['desktop', 'Computer'], ['tablet', 'Tablet'], ['phone', 'Phone']].map(([k, l]) => <button key={k} type="button" aria-pressed={device === k} onClick={() => setDevice(k)}>{l}</button>)}</div>
           </div>
           <div className={'fd-site ' + device}>

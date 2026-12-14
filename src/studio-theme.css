@@ -36,3 +36,37 @@ body{background:var(--st-cream)}
 
 /* Focus rings stay visible on the red band */
 .fd-band :focus-visible{outline:2px solid var(--st-on-red);outline-offset:2px}
+
+/* ---- Easier to read ---- */
+
+/* Pickup day headings: weekday as a small label, date large, so nothing wraps */
+.fd-dayh{margin:0;font-size:26px;line-height:1.05;white-space:nowrap}
+.fd-dow{display:block;margin-bottom:5px;font-family:'Lato',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--st-red)}
+.fd-day.today .fd-dow{color:var(--st-red-d)}
+
+/* Order cards: name keeps its line, price never squeezes it */
+.fd-card-top{align-items:baseline}
+.fd-card-top>b{flex:none}
+
+/* Clearer panels against the cream page */
+.fd-day,.fd-step,.fd-panel{background:#F7EFE3}
+.fd-day.today{background:#F1E3CC}
+.fd-card{box-shadow:0 1px 2px rgba(52,16,12,.06),0 0 0 1px rgba(59,26,22,.05)}
+.fd-sub{line-height:1.5}
+
+/* ---- Easier to get around ---- */
+
+/* The tab row stays on screen while you scroll; the brand row scrolls away */
+@media (min-width:761px){
+  .fd-band{position:sticky;top:-78px;z-index:15;box-shadow:0 6px 18px rgba(60,6,8,.18)}
+  .fd-ticket,.fd-dayp{top:66px}
+  .fd [style*="sticky"]{top:66px!important}
+}
+
+/* Tabs: bigger targets, a clear marker for where you are */
+.fd-band .fd-tab{padding-top:13px;padding-bottom:14px}
+.fd-band .fd-tab[aria-current=page]{font-weight:700}
+.fd-band .fd-ind{height:3px;border-radius:3px}
+/* Keyboard focus on a tab sits inside the tab, so the scroll strip doesn't clip it */
+.fd-band .fd-tab:focus-visible{outline-offset:-4px;border-radius:10px}
+.fd-band .fd-tab:focus:not(:focus-visible){outline:none}

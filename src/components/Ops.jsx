@@ -373,10 +373,10 @@ export function Pickups({ orders, update, setOpen, setToast }) {
         const ls = confirmed.filter((o) => o.m === m && o.d === d);
         return (
           <section key={k} style={{ marginTop: 22 }}>
-            <h2 className="fd-serif" style={{ margin: '0 0 10px', fontSize: 26 }}>{m === TODAY.m && d === TODAY.d ? 'Today' : dayLabel(m, d, true)} <span style={{ fontFamily: "'Lato', sans-serif", fontSize: 14, color: '#804E44' }}>{ls.length} handover{ls.length === 1 ? '' : 's'}</span></h2>
+            <h2 className="fd-serif" style={{ margin: '0 0 10px', fontSize: 26 }}>{m === TODAY.m && d === TODAY.d ? 'Today' : dayLabel(m, d, true)} <span style={{ fontFamily: "'Lato', sans-serif", fontSize: 14, color: '#6A3A31' }}>{ls.length} handover{ls.length === 1 ? '' : 's'}</span></h2>
             {groupSlots(ls).map((s) => (
               <div key={s.key} style={{ marginBottom: 14 }}>
-                <p className="fd-note" style={{ margin: '0 0 6px', fontWeight: 700, color: '#71453C' }}>{LOCATIONS[s.loc].long}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
+                <p className="fd-note" style={{ margin: '0 0 6px', fontWeight: 700, color: '#5C3129' }}>{LOCATIONS[s.loc].long}, {s.to ? `${s.time} to ${s.to}` : s.time}</p>
                 <div className="fd-plist">
                   {s.orders.map((o) => {
                     const b = bal(o), dn = o.status === 'done';
